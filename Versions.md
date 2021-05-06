@@ -12,10 +12,36 @@ This will result in a versions like the following _1.0.34.3435_, or when prepari
 
 ## Versions
 
-| Version | Name  | Date           | Description                    |
-| ------- | ----- | -------------- | ------------------------------ |
-| 0.1.0.0 | Bones | March 24, 2020 | Initial PoC release            |
-| 0.2.0.0 | MVP   | July 31, 2020  | Minimal Viable Product release |
+| Version | Name      | Date           | Description                    |
+| ------- | --------- | -------------- | ------------------------------ |
+| 0.0.1   | Bones     | March 24, 2020 | Initial PoC release            |
+| 1.0.0   | MVP       | July 31, 2020  | Minimal Viable Product release |
+| 1.1.0   | Re-engage | Oct 31, 2020   | Bug Fixes                      |
+| 1.2.0   | Pacing    | Nov 15, 2020   | Bug Fixes                      |
+| 1.3.0   | M2M       | Nov 30, 2020   | Property relational complexity |
+| 1.4.0   | Mapping   | Dec 15, 2020   | Improvements to the map        |
+| 1.4.1   | Hotfix-01 |                | Bug Fixes                      |
+| 1.4.2   | Hotfix-02 |                | Bug Fixes                      |
+| 1.4.3   | Hotfix-03 |                | Bug Fixes                      |
+| 1.4.4   | Hotfix-04 |                | Bug Fixes                      |
+| 1.5.0   | Inventory | Jan 15, 2020   | Submit Property Workflow       |
+| 1.5.1   | Hotfix-05 |                | Bug Fixes                      |
+| 1.5.2   | Hotfix-06 |                | Bug Fixes                      |
+| 1.5.3   | Hotfix-07 |                | Bug Fixes                      |
+| 1.5.4   | Hotfix-08 |                | Bug Fixes                      |
+| 1.5.5   | Hotfix-09 |                | Bug Fixes                      |
+| 1.5.6   | Hotfix-10 |                | Bug Fixes                      |
+| 1.5.7   | Hotfix-11 |                | Bug Fixes                      |
+| 1.6.0   | Polish    | Jan 31, 2020   | Bug Fixes                      |
+| 1.7.0   | Dispose   | Feb 15, 2020   | Disposal Project Workflows     |
+| 1.7.1   | Hotfix-11 |                | Bug Fixes                      |
+| 1.8.0   | Sidebar   | Feb 28, 2020   | Map Property Information       |
+| 1.8.1   | Hotfix-12 |                | Bug Fixes                      |
+| 1.9.0   | Re-engage | Mar 15, 2020   | Disposal Projects              |
+| 1.9.1   | Hotfix-13 |                | Bug Fixes                      |
+| 1.9.2   | Hotfix-14 |                | Bug Fixes                      |
+| 1.10.0  | Templates | Apr 30, 2020   | Bug Fixes                      |
+| 1.10.2  | Notify    | May 6, 2020    | Bug Fixes                      |
 
 ## Rollback
 
