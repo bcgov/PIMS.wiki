@@ -10,7 +10,7 @@ Install the following applications.
 - [VS Code](https://code.visualstudio.com/download)
 - [Docker Desktop](https://www.docker.com/get-started)
 - [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- [.NET Core SDK](https://dotnet.microsoft.com/download/dotnet-core/3.1) or version 5 (they are backward compatible)
+- [.NET Core SDK](https://dotnet.microsoft.com/en-us/download/dotnet/5.0) or version 5 (they are backward compatible)
 - [EF CLI](https://docs.microsoft.com/en-us/ef/core/miscellaneous/cli/dotnet) (skip `dotnet add package ...`, this is already completed)
 
 ### Windows
