@@ -7,6 +7,7 @@ Clone the repository by running the following command in Git Bash (recommended f
 ```
 git clone https://github.com/bcgov/PIMS.git
 ```  
+Change into the pims directory ```cd pims``` 
 <br />
 
 ### 2)
@@ -48,10 +49,6 @@ brew install coreutils
 <br />
 
 ### 3)
-Change into the pims directory ```cd pims```  
-<br />
-
-### 4)
 Generate the env files with the following command. You will be prompted for multiple usernames. Do Not set this as "admin", your first name is a good choice.  
 After generating the files, you may edit the randomly generated password (it's used in multiple ```.env``` files).
 ```
@@ -59,11 +56,11 @@ After generating the files, you may edit the randomly generated password (it's u
 ```  
 <br />
 
-### 5)
+### 4)
 Open the ```auth/keycloak/.env``` file and change ```PROXY_ADDRESS_FORWARDING``` to ```false```.  
 <br />
 
-### 6)
+### 5)
 Configure Docker Desktop  
     - General > "Use WSL 2 based engine": needs to be unchecked.  
     - Resources > Advanced: ensure memory is 6 GB or greater.  
@@ -73,7 +70,7 @@ Configure Docker Desktop
    **If you have issues trying to unselect WSL 2**, you may have to uninstall Docker Desktop, reinstall it and unselect the WSL 2 option in the installer.  
 <br />
 
-### 7)
+### 6)
 Build and run the keycloak container  
 ```
 docker-compose up -d keycloak
@@ -89,7 +86,7 @@ In Keycloak: Configure > Clients > pims-service-account > Credentials > copy Sec
   - **/tools/import/.env** - ```Auth__Keycloak__Secret={client secret}```  
 <br />
 
-### 8)
+### 7)
 **Seed Data** - You will need to request a JSON file (```properties-todds.json```) from someone on the development team. Once you have obtained this file, create a directory named ```Data``` inside of ```tools/import```, and place the file inside this new directory.
 ```
 . 
@@ -100,7 +97,7 @@ In Keycloak: Configure > Clients > pims-service-account > Credentials > copy Sec
 ```
 <br />
 
-### 9)
+### 8)
 Use **make** to set up the rest of the containers and seed the data. 
 ```
 make setup
@@ -121,7 +118,7 @@ cd ../../
 ```
 <br />
 
-### 10)
+### 9)
 Restart the application  
 ```
 make restart
