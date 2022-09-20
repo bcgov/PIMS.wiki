@@ -1,95 +1,149 @@
 # Development
 
-Development is currently supported through the use of Docker containers, and or local development with VS Code and Visual Studio 2019.
-Although any IDE that supports the languages should work.
+Development is currently supported through the use of Docker containers, and or local development with VS Code and Visual Studio 2019. Although any IDE that supports the languages should work.
 
-## Computer Setup
+### 1)
+Clone the repository by running the following command in Git Bash (recommended for Windows) or Command Line. If using Docker, ensure you are using a local (not network) drive.
+```
+git clone https://github.com/bcgov/PIMS.git
+```  
+<br />
 
-Install the following applications.
+### 2)
+Install the following applications  
 
-- [VS Code](https://code.visualstudio.com/download)
-- [Docker Desktop](https://www.docker.com/get-started)
-- [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-- [.NET Core SDK](https://dotnet.microsoft.com/en-us/download/dotnet/5.0) or version 5 (they are backward compatible)
-- [EF CLI](https://docs.microsoft.com/en-us/ef/core/miscellaneous/cli/dotnet) (skip `dotnet add package ...`, this is already completed)
+- [VS Code]
+- [Docker Desktop] - If installing for the first time, unselect WSL 2 option in the installer.
+- [Git] - Make sure option for Git Bash is selected if on Windows.
+- [.NET Core SDK]
+- [EF CLI] - Skip the step that says to run ```dotnet add package Microsoft.EntityFrameworkCore.Design```
+<br />
 
-### Windows
+### Windows Only
+- [Chocolatey] - Read installation instructions under "Install with PowerShell.exe" Run PowerShell as Administrator.
+- Install **make** with command 
+```
+choco install make --version=4.3
+``` 
+Here is the [Make Installation Instructions] for reference.
+You need to update your PATH for make. The documentation is out of date and only has instructions for Windows 7.  
+#### Update PATH for make in Windows 10
+-	Use Windows search bar and search for “Edit system environment variables”.
+-	Click on the “Environment variables” button.
+-	Select “Path” from the list under “System variables”.
+-	Click “Edit”, then “New”.
+- Paste the following
+```
+C:\ProgramData\chocolatey\lib\make\bin
+```
+- Save and close tabs.
+<br />
 
-- [GitBash](https://git-scm.com/) (recommended to use git bash when running `make` commands).
-- [chocolately](https://docs.chocolatey.org/en-us/choco/setup).
-- **make** with command `choco install make --version=4.3`.  Tutorial [Here](https://stat545.com/make-windows.html) for installing **make** and updating your PATH.
+### MacOS Only (will not work on M1)
+- [Homebrew]
+- Install **coreutils** with command
+```
+brew install coreutils
+```
+<br />
 
-### MacOS
+### 3)
+Change into the pims directory ```cd pims```  
+<br />
 
-- [Homebrew](https://brew.sh/)
-- **coreutils** with command `brew install coreutils`. 
+### 4)
+Generate the env files with the following command. You will be prompted for multiple usernames. Do Not set this as "admin", your first name is a good choice.  
+After generating the files, you may edit the randomly generated password (it's used in multiple ```.env``` files).
+```
+./scripts/gen-env-files.sh
+```  
+<br />
 
-## Initial Setup
+### 5)
+Open the ```auth/keycloak/.env``` file and change ```PROXY_ADDRESS_FORWARDING``` to ```false```.  
+<br />
 
-1.  Create a fork of the repository [https://github.com/bcgov/pims](https://github.com/bcgov/pims).
+### 6)
+Configure Docker Desktop  
+    - General > "Use WSL 2 based engine": needs to be unchecked.  
+    - Resources > Advanced: ensure memory is 6 GB or greater.  
+    - Resources > File Sharing: add path to PIMS. Ex: ```c:\pims```.  
+    - Click "Apply & Restart".  
+  
+   **If you have issues trying to unselect WSL 2**, you may have to uninstall Docker Desktop, reinstall it and unselect the WSL 2 option in the installer.  
+<br />
 
-2.  Clone the forked branch you want work on. If using Docker, ensure you are using a local (not network) drive.
+### 7)
+Build and run the keycloak container  
+```
+docker-compose up -d keycloak
+```  
+Wait a few minutes for the containers to start up. Once the keycloak conatiner starts logging output you should be able to open the Admin Console in the browser.
+[Open KeyCloak in Browser] (```localhost:8080```)  
 
-    ```bash
-    git clone https://github.com/[username]/bcgov/pims
-    ```
+Login to the Keycloak Administration Console with your username and password (found in ```/auth/keycloak/.env```). 
 
-3.  Generate the `.env` files required to run the solution. You will be prompted for usernames, pick ones of your choosing. 
-    After generating the files, you may edit the randomly generated password (it's used in multiple `.env` files).
+In Keycloak: Configure > Clients > pims-service-account > Credentials > copy Secret and update the following ```.env``` files with the client secret.  
+  - **/backend/api/.env** - ```Keycloak__ServiceAccount__Secret={client secret}```  
+  - **/tools/keycloak/sync/.env** - ```Auth__Keycloak__Secret={client secret}```  
+  - **/tools/import/.env** - ```Auth__Keycloak__Secret={client secret}```  
+<br />
 
-    ```bash
-    ./scripts/gen-env-files.sh
-    ```
+### 8)
+**Seed Data** - You will need to request a JSON file (```properties-todds.json```) from someone on the development team. Once you have obtained this file, create a directory named ```Data``` inside of ```tools/import```, and place the file inside this new directory.
+```
+. 
+├── tools
+|   └── import  
+|       └── Data
+|           └── properties-todds.json
+```
+<br />
 
-4.  Configure **Docker Desktop**
+### 9)
+Use **make** to set up the rest of the containers and seed the data. 
+```
+make setup
+```  
+This should output a summary before finishing. If it hangs for too long and won't finish, re-try the command.  
 
-    - General > "Use WSL 2 based engine": needs to be unchecked
-    - Resources > File Sharing: add /path/to/PIMS, click "Apply & Restart" 
+Or if you want to do this manually...  
+```
+docker-compose build --no-cache
+docker-compose up -d
+cd ./backend/dal
+dotnet ef database update
+cd ../../tools/keycloak/sync
+dotnet run
+cd ../../import
+dotnet run
+cd ../../
+```
+<br />
 
-5.  Configure Keycloak. This requires logging into Keycloak and updating your `.env` files with the correct client secret.
+### 10)
+Restart the application  
+```
+make restart
+```
+If the app crashes, try the command again.  
+It will take the app a few minutes to load. The app container console will display when the server has started.  
+[Open Application in Browser] (```localhost:3000```)  
+If the app is stuck on the loading animation, refresh the page.  
 
-    ```bash
-    docker-compose up -d keycloak
-    ```
+Login with any of the following 4 usernames and the password "```password```".  
+Usernames: ```admin```, ```rem```, ```sres```, or ```sresfm```.  
 
-    Login to the Keycloak Administration Console with your username and password (found in `/auth/keycloak/.env`).
-    It can take a moment for it to connect, it may not load right away.
+If everything is working correctly, you should see colourful blips on the map that represent properties.  
 
-    [http://localhost:8080](http://localhost:8080)
+If you do not see anything on the map and get the following error message, the data did not get seeded or can not be retrieved. You may have missed a step, not allocated enough memory in Docker settings, placed the json file in the incorrect directory, or had your ```make setup``` command fail to seed. The first thing you should try is stopping the containers with ```make stop```, then ```make setup``` or ```make db-seed```, then ```make restart```.  
+```Request failed with status code 500: An error occured while fetching properties in inventory.```  
 
-    In Keycloak: Configure > Clients > **pims-service-account**, copy Credentials > **Secret** and update all your `.env` files with the client secret.
+To stop the application, run ```make stop```.  
+To restart the application, run ```make restart```.  
+To start the application, run ```make start```.  
 
-    **/backend/api/.env** - `Keycloak__ServiceAccount__Secret={client secret}`
-
-    **/tools/keycloak/sync/.env** - `Auth__Keycloak__Secret={client secret}`
-
-    **/tools/import/.env** - `Auth__Keycloak__Secret={client secret}`
-
-6.  Setup your local development container environment. This will require installing `.NET Core CLI` and the `.NET Core EF CLI`.
-
-    **Seed Data** You will need to request a JSON file that contains properties for the import to work. 
-
-    ```bash
-    make setup
-    ```
-
-    Or if you want to do this manually.
-
-    ```bash
-    docker-compose build --no-cache
-    docker-compose up -d
-    cd ./backend/dal
-    dotnet ef database update
-    cd ../../tools/keycloak/sync
-    dotnet run
-    cd ../../import
-    dotnet run
-    cd ../../
-    ```
-
-7.  Once running you can now start using the solution - [http://localhost:3000](http://localhost:3000)
-
-    For git developer workflow instructions, see [GitHub Workflow](https://github.com/bcgov/PIMS/wiki/GitHub-Workflow).
+For git developer workflow instructions, see [Git Workflow].  
 
 ## Make Scripts
 
@@ -125,3 +179,16 @@ make help
 | client-test   | Runs the client tests in a container                                |
 | server-test   | Runs the server tests in a container                                |
 | convert       | Convert Excel files to JSON                                         |
+
+[//]: # (Link References)
+[VS Code]: https://code.visualstudio.com/download
+[Docker Desktop]: https://www.docker.com/get-started/
+[Git]: https://git-scm.com/downloads
+[.NET Core SDK]: https://dotnet.microsoft.com/en-us/download/dotnet/5.0
+[EF CLI]: https://docs.microsoft.com/en-us/ef/core/cli/dotnet
+[Chocolatey]: https://docs.chocolatey.org/en-us/choco/setup
+[Make Installation Instructions]: https://stat545.com/make-windows.html
+[Homebrew]: https://brew.sh/
+[Open KeyCloak in Browser]: https://localhost:8080
+[Open Application in Browser]: https://localhost:3000
+[Git Workflow]: https://github.com/bcgov/PIMS/wiki/GitHub-Workflow
