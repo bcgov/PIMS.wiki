@@ -54,8 +54,9 @@ brew install coreutils
 
 ### 4)
 Install dotnet-ef
-`dotnet tool install --global dotnet-ef --version 5.0.6`
-
+```
+dotnet tool install --global dotnet-ef --version 5.0.6
+```
 <br />
 
 ### 5)
