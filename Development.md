@@ -22,6 +22,7 @@ Install the following applications
 - [Docker Desktop] - If installing for the first time, unselect WSL 2 option in the installer.
 - [.NET Core SDK]
 - [EF CLI] - Skip the step that says to run ```dotnet add package Microsoft.EntityFrameworkCore.Design```
+  - Install **SDK 5.0.408**, **ASP.NET Core Runtime 5.0.17**, and **.NET Runtime 5.0.17**
 <br />
 
 ### Windows Only
