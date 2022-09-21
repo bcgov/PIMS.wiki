@@ -53,6 +53,12 @@ brew install coreutils
 <br />
 
 ### 4)
+Install dotnet-ef
+`dotnet tool install --global dotnet-ef --version 5.0.6`
+
+<br />
+
+### 5)
 Generate the env files with the following command. You will be prompted for multiple usernames. Do Not set this as "admin", your first name is a good choice.  
 After generating the files, you may edit the randomly generated password (it's used in multiple ```.env``` files).
 ```
@@ -60,11 +66,11 @@ After generating the files, you may edit the randomly generated password (it's u
 ```  
 <br />
 
-### 5)
+### 6)
 Open the ```auth/keycloak/.env``` file and change ```PROXY_ADDRESS_FORWARDING``` to ```false```.  
 <br />
 
-### 6)
+### 7)
 Configure Docker Desktop  
     - General > "Use WSL 2 based engine": needs to be unchecked.  
     - Resources > Advanced: ensure memory is 6 GB or greater.  
@@ -74,7 +80,7 @@ Configure Docker Desktop
    **If you have issues trying to unselect WSL 2**, you may have to uninstall Docker Desktop, reinstall it and unselect the WSL 2 option in the installer.  
 <br />
 
-### 7)
+### 8)
 Build and run the keycloak container  
 ```
 docker-compose up -d keycloak
@@ -90,7 +96,7 @@ In Keycloak: Configure > Clients > pims-service-account > Credentials > copy Sec
   - **/tools/import/.env** - ```Auth__Keycloak__Secret={client secret}```  
 <br />
 
-### 8)
+### 9)
 **Seed Data** - You will need to request a JSON file (```properties-todds.json```) from someone on the development team. Once you have obtained this file, create a directory named ```Data``` inside of ```tools/import```, and place the file inside this new directory.
 ```
 . 
@@ -101,7 +107,7 @@ In Keycloak: Configure > Clients > pims-service-account > Credentials > copy Sec
 ```
 <br />
 
-### 9)
+### 10)
 Use **make** to set up the rest of the containers and seed the data. 
 ```
 make setup
@@ -122,7 +128,7 @@ cd ../../
 ```
 <br />
 
-### 10)
+### 11)
 Restart the application  
 ```
 make restart
