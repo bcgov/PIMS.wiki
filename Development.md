@@ -8,9 +8,10 @@ If you don't already have Git installed, install it now.
 <br />
 
 ### 2)
-Clone the repository by running the following command in Git Bash (recommended for Windows) or Command Line. If using Docker, ensure you are using a local (not network) drive.
+Fork and clone the repository. Start by forking the repository from [https://github.com/bcgov/PIMS](https://github.com/bcgov/PIMS). Run the following command in Git Bash (recommended for Windows) or Command Line. If using Docker, ensure you are using a local (not network) drive.
 ```
-git clone https://github.com/bcgov/PIMS.git
+# Replace [username] with your GitHub username.
+git clone https://github.com/bcgov/[username]PIMS.git
 ```  
 Change into the pims directory ```cd pims``` 
 <br />
