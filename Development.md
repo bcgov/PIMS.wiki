@@ -84,11 +84,11 @@ Configure Docker Desktop
 <br />
 
 ### 8) Build Keycloak Server
-Build and run the keycloak container  
+Build and run the keycloak container.  
 ```
 docker-compose up -d keycloak
 ```  
-Wait a few minutes for the containers to start up. Once the keycloak conatiner starts logging output you should be able to open the Admin Console in the browser.
+Wait a few minutes for the containers to start up. Once the keycloak conatiner starts logging output you should be able to open the Admin Console in the browser. You may have to restart the container for this to work (in Docker Desktop, in the containers tab, stop, then start the keycloak container).  
 [Open KeyCloak in Browser] (```localhost:8080```)  
 
 Login to the Keycloak Administration Console with your username and password (found in ```/auth/keycloak/.env```). 
