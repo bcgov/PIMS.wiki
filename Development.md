@@ -2,12 +2,12 @@
 
 Development is currently supported through the use of Docker containers, and or local development with VS Code and Visual Studio 2019. Although any IDE that supports the languages should work.
 
-### 1)
+### 1) Install Git
 If you don't already have Git installed, install it now.  
 [Git] - Make sure option for Git Bash is selected if on Windows.  
 <br />
 
-### 2)
+### 2) Fork and Clone
 Fork and clone the repository. Start by forking the repository from [https://github.com/bcgov/PIMS](https://github.com/bcgov/PIMS). Run the following command in Git Bash (recommended for Windows) or Command Line. If using Docker, ensure you are using a local (not network) drive.
 ```
 # Replace [username] with your GitHub username.
@@ -16,7 +16,7 @@ git clone https://github.com/bcgov/[username]PIMS.git
 Change into the pims directory ```cd pims``` 
 <br />
 
-### 3)
+### 3) Install Applications
 Install the following applications  
 
 - [VS Code]
@@ -54,14 +54,14 @@ brew install coreutils
 ```
 <br />
 
-### 4)
+### 4) Install dotnet-ef
 Install dotnet-ef
 ```
 dotnet tool install --global dotnet-ef --version 5.0.6
 ```
 <br />
 
-### 5)
+### 5) Generate Environment Files
 Generate the env files with the following command. You will be prompted for multiple usernames. Do Not set this as "admin", your first name is a good choice.  
 After generating the files, you may edit the randomly generated password (it's used in multiple ```.env``` files).
 ```
@@ -69,11 +69,11 @@ After generating the files, you may edit the randomly generated password (it's u
 ```  
 <br />
 
-### 6)
+### 6) Change Env Variable
 Open the ```auth/keycloak/.env``` file and change ```PROXY_ADDRESS_FORWARDING``` to ```false```.  
 <br />
 
-### 7)
+### 7) Configure Docker
 Configure Docker Desktop  
     - General > "Use WSL 2 based engine": needs to be unchecked.  
     - Resources > Advanced: ensure memory is 6 GB or greater.  
@@ -83,7 +83,7 @@ Configure Docker Desktop
    **If you have issues trying to unselect WSL 2**, you may have to uninstall Docker Desktop, reinstall it and unselect the WSL 2 option in the installer.  
 <br />
 
-### 8)
+### 8) Build Keycloak Server
 Build and run the keycloak container  
 ```
 docker-compose up -d keycloak
@@ -99,7 +99,7 @@ In Keycloak: Configure > Clients > pims-service-account > Credentials > copy Sec
   - **/tools/import/.env** - ```Auth__Keycloak__Secret={client secret}```  
 <br />
 
-### 9)
+### 9) Seed Database Data
 **Seed Data** - You will need to request a JSON file (```properties-todds.json```) from someone on the development team. Once you have obtained this file, create a directory named ```Data``` inside of ```tools/import```, and place the file inside this new directory.
 ```
 . 
@@ -110,7 +110,7 @@ In Keycloak: Configure > Clients > pims-service-account > Credentials > copy Sec
 ```
 <br />
 
-### 10)
+### 10) Setup Application
 Use **make** to set up the rest of the containers and seed the data. 
 ```
 make setup
@@ -131,7 +131,7 @@ cd ../../
 ```
 <br />
 
-### 11)
+### 11) Final Step
 Restart the application  
 ```
 make restart
