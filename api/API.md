@@ -20,9 +20,9 @@ The API is documented with Open API.
 
 ### Swagger UI
 
-- [DEV](pims-dev.pathfinder.gov.bc.ca/api-docs)
-- [TEST](pims-test.pathfinder.gov.bc.ca/api-docs)
-- [PROD](pims.gov.bc.ca/api-docs)
+- [DEV](https://pims-dev.apps.silver.devops.gov.bc.ca/api-docs)
+- [TEST](https://pims-test.apps.silver.devops.gov.bc.ca/api-docs)
+- [PROD](https://pims.gov.bc.ca/api-docs)
 
 ## API Endpoint Versioning
 
