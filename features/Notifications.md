@@ -2,7 +2,7 @@
 
 PIMS requires the ability to send email notifications to agencies to inform them of properties that are approved for the Enhanced Referral Program (ERP).
 
-To support email notifications PIMS will be required to maintain a list of notification templates in the database (table is NotificationTemplates) that can be populated with data through variable insertion.
+To support email notifications PIMS will be required to maintain a list of notification templates in the database (the table is **NotificationTemplates**) that can be populated with data through variable insertion.
 Additionally notifications will need to be sent based on workflow triggers and allow for adhoc triggers.
 
 Right now when someone **submits** a new Disposal project, a "**New Disposal Project Submitted**" notification template (id = 1) will get triggered to be sent to whomever created the project.
