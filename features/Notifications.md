@@ -9,6 +9,8 @@ Right now when someone **submits** a new Disposal project, a "**New Disposal Pro
 
 When a new project gets **approved** for ERP, then notifications will be sent to all _**"parent"**_ agencies (all the ministries in the BC government which have their notifications set to receive emails in PIMS) as well as the "**_owning_**" agency that created the project.
 
+When a project's "Shared Notes" has changed, a "**Project Shared Note Changed**" notification template (id = 16) will get triggered to be sent to whomever created the project.
+
 ### Challenges / Issues
 
 There are a number of challenges depending on requirements that will stil need to be solved;
