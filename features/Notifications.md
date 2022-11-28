@@ -5,7 +5,7 @@ PIMS requires the ability to send email notifications to agencies to inform them
 To support email notifications PIMS will be required to maintain a list of notification templates that can be populated with data through variable insertion.
 Additionally notifications will need to be sent based on workflow triggers and allow for adhoc triggers.
 
-Right now when someone submits a new Disposal project, a "New Disposal Project Submitted" notification template (id = 1) will get triggered to be sent to whomever created the project.
+Right now when someone **submits** a new Disposal project, a "**New Disposal Project Submitted**" notification template (id = 1) will get triggered to be sent to whomever created the project.
 
 ### Challenges / Issues
 
