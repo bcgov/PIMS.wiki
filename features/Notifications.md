@@ -11,6 +11,7 @@ When a new project gets **approved** for ERP, then notifications will be sent to
 
 When a project's "Shared Notes" has changed, a "**Project Shared Note Changed**" notification template (id = 16) will get triggered to be sent to whomever created the project.
 
+Notifications statuses are stored in the "**NotificationQueue**" table in the status column and the statuses are set here: https://github.com/bcgov/PIMS/blob/dev/backend/entities/NotificationStatus.cs
 ### Challenges / Issues
 
 There are a number of challenges depending on requirements that will stil need to be solved;
