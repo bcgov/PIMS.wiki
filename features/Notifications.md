@@ -11,7 +11,7 @@ When a new project gets **approved** for ERP, then notifications will be sent to
 
 When a project's "Shared Notes" has changed, a "**Project Shared Note Changed**" notification template (id = 16) will get triggered to be sent to whomever created the project.
 
-Notifications statuses are stored in the "**NotificationQueue**" table in the status column and the statuses are set here: https://github.com/bcgov/PIMS/blob/dev/backend/entities/NotificationStatus.cs
+Notifications for a project are stored in the "**NotificationQueue**" table in the status column and the statuses are set here: https://github.com/bcgov/PIMS/blob/dev/backend/entities/NotificationStatus.cs
 
 There are 4 configuration files for CHES which are located in the /backend/api folder: [ches.Development.json](https://github.com/bcgov/PIMS/blob/dev/backend/api/ches.Development.json), [ches.Local.json](https://github.com/bcgov/PIMS/blob/dev/backend/api/ches.Local.json), [ches.Test.json](https://github.com/bcgov/PIMS/blob/dev/backend/api/ches.Test.json), and [ches.json](https://github.com/bcgov/PIMS/blob/dev/backend/api/ches.json) 
 ### Challenges / Issues
