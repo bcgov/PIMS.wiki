@@ -7,7 +7,7 @@ One of the key points here, is that we want to clean up tests before the tests h
 For an example, look at `frontend/cypress/e2e/DisposalProjects/createDraft.cy.ts`
 
 ### Running Tests
-Run `npm run cypress:open` to open the cypress application window.  
+Run `npm run cypress:open` in frontend to open the cypress application window.  
 
 Select E2E Testing:
 
