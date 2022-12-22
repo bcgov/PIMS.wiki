@@ -18,6 +18,11 @@ For any questions, for insight into how TSDoc is structured, please refer to the
 
 Example:
 
+<table align="center">
+<tr><td> ./frontend/Counter.tsx</td></tr>
+<tr>
+<td>
+
 ``` Typescript
 
 /**
@@ -37,6 +42,12 @@ Example:
 
 ```
 
+ 
+
+</td>
+</tr>
+</table>
+
 ## ```Hooks```
 
 **Required Fields**
@@ -48,6 +59,11 @@ Example:
 * **@example** - An example of what a call of this hook might look like
 
 Example:
+
+<table align="center">
+<tr><td> ./frontend/useWidth.ts</td></tr>
+<tr>
+<td>
 
 ``` Typescript
 
@@ -67,12 +83,16 @@ Example:
 
 ```
 
+</td>
+</tr>
+</table>
+
 ## ```Redux Slices```
 
 **Required Fields**
 
 * **State Interface**
-  * **Refer to #Interfaces**
+  * **Refer to [Interfaces](#Interfaces)**
 
 * **Slice**
   * **@description** - A brief description of why the slice exists and what it does
@@ -86,6 +106,11 @@ Example:
   * **@returns** - The return value of the reducer
 
 Example:
+
+<table align="center">
+<tr><td> ./frontend/UserSlice.ts</td></tr>
+<tr>
+<td>
 
 ``` Typescript
 
@@ -152,16 +177,95 @@ export const userSlice = createSlice({
   },
 });
 
-/**
- * The action creators for the user slice.
- */
 export const { setName, setAge } = userSlice.actions;
 
 ```
 
+</td>
+</tr>
+</table>
+
+
+
 ## ```Interfaces```
 
+**Required Fields**
+
+* **Interface**
+  * **@description** - A brief description of why the interface exists and what it does
+  * **@author** - The author(s) of the interface, in the format of [Author 1, Author 2, ...]
+  * **@interface** - Denotes that what is being commented is an interface
+* **Interface Property**
+  * **@description** - A brief description of why the property exists and what it is used for
+
+
+Example:
+
+<table align="center">
+<tr><td> ./frontend/IVehicle.ts</td></tr>
+<tr>
+<td>
+
+``` Typescript
+/**
+ * An interface that represents a vehicle.
+ *
+ * @interface
+ */
+export interface IVehicle {
+
+  /**
+   * @description The make of the vehicle, such as "Ford" or "Toyota".
+   */
+  make: string;
+
+  /**
+   * @description The model of the vehicle, such as "Mustang" or "Camry".
+   */
+  model: string;
+
+...
+
+```
+
+</td>
+</tr>
+</table>
+
 ## ```Utility Functions```
+
+**Required Fields**
+
+* **@description** - A brief description of why the function exists and what it does
+* **@author** - The author(s) of the function, in the format of [Author 1, Author 2, ...]
+* **@param?** - One @param tag for each argument the function takes in
+* **@returns** - The return value of the function
+* **@example** - An example of what a call of this function might look like
+
+Examples:
+
+<table align="center">
+<tr><td> ./frontend/IVehicle.ts</td></tr>
+<tr>
+<td>
+
+``` Typescript
+/**
+ * @description Formats the GUID given by Keycloak Gold to the standard GUID format.
+ *
+ * @author [Stevie Wonder]
+ * @param {string} input - The GUID given by Keycloak Gold
+ * @returns {string} - The same GUID in standard GUID format
+ *
+ * @example
+ * const guid: string = convertToGuidFormat("517189e00b5a4fb184ab803b7d19271a"); // guid === t"517189e0-0b5a-4fb1-84ab-803b7d19271a"
+ */
+
+```
+
+</td>
+</tr>
+</table>
 
 ## ```Cypress```
 
