@@ -269,6 +269,125 @@ Examples:
 
 ## ```Cypress```
 
+## Writing Cypress E2E Tests
+Familiarize yourself with [Cypress Best Practices]( https://docs.cypress.io/guides/references/best-practices).  
+
+``` diff
++ Here, we will go over the essentials and give examples.
+```
+
+### Template:
+This template creates a test suite named `Summary of entire test suite` in `Templates/template.cy.ts`. It has 1 test named `Visit home page`. Before each test is run, the `beforeEach()` code is executed. This function is authenticating with Keycloak SSO and running any clean up code.
+
+<table>
+<tr><td> ./frontend/cypress/e2e/Templates/template.cy.ts </td></tr>
+<tr>
+<td>
+
+``` JavaScript
+/**
+ * @author Template Maker <template@gov.bc.ca>
+ * @description Tests creating a template.
+ * @components TemplateContainer
+ * @page Templates
+ * @route /templates
+ * @tests Visit home page.
+ */
+
+describe('Summary of entire test suite', () => {
+  beforeEach(function() {
+    // Keycloak SSO authentication.
+    cy.kcLogout();
+    cy.kcLogin(Cypress.env('default_keycloak_user'));
+
+    /* ---------------------------------------------------------------------
+                          CLEAN UP: Run before tests.
+    * --------------------------------------------------------------------- */
+
+    cy.visit(`/`);
+  });
+
+  /* ---------------------------------------------------------------------
+                        TEST CASE: Visit home page.
+  * --------------------------------------------------------------------- */
+
+  /**
+   * @title Visit home page
+   * @description Tests visiting the applications home page.
+   */
+
+  it('Visit home page', () => {
+    cy.visit('/');
+  });
+});
+```
+ 
+</td>
+</tr>
+</table>
+
+### Commenting Tests
+Good commenting makes it easier for everyone to understand your code. It will help you when you're looking over your own code, showing someone your code, or someone else looking at your code when you're not around.
+
+At the top of the test file:
+
+``` Diff
++ Comment the top of your test file with the following to give a good summary of what the test suite is doing.
+```
+
+``` JavaScript
+/**
+ * @author John Doe <john.doe@gov.bc.ca>
+ * @description Tests search filter and map controls.
+ * @components Map, PropertyFilter, InfoContent, MapSdeBarLayout, BasemapToggle, LegendControl
+ * @page Home
+ * @route /mapview
+ * @tests Search and filter bar functionality, Map Controls.
+ */
+```
+
+Above every test case:
+
+``` Diff
++ Comment a test case with the following header.
+```
+
+``` JavaScript
+/* ---------------------------------------------------------------------
+                        TEST CASE: Map controls.
+* --------------------------------------------------------------------- */
+
+/**
+ * @title Map controls
+ * @description Tests controls and buttons on the map.
+ */
+
+it('Map controls', () => {
+});
+```
+
+Within each test case:
+
+``` Diff
++ Add comment headers to separate sections within test cases  
++ as well as single line comments to explain what a function is doing.
+```
+
+``` JavaScript
+/* <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+              Search
+* <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< */
+
+// Search.
+cy.intercept('/api/properties/search/wfs*').as('searching');
+cy.get('[data-testid="search-btn"]')
+  .should('be.visible')
+  .click();
+
+// Wait for search to load.
+cy.wait('@searching').wait(3000);
+```
+
 # Backend (ASP.NET / C#)
 
 ## General
