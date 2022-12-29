@@ -11,8 +11,6 @@ For any questions, for insight into how TSDoc is structured, please refer to the
 **Required Fields**
 * **@description** - A brief description of why the component exists and what it does
 * **@author** - The author(s) of the component, in the format of [Author 1, Author 2, ...]
-* **@public?** - Whether or not the component is exported or used in other parts of the application
-* **@extends** - The base class or interface the component extends from
 * **@param?** - One @param tag for the prop interface for the given component, and one @param tag for each prop. Can be omitted if it takes no props
 * **@example** - An example of what a call of this component might look like
 
@@ -29,8 +27,6 @@ Example:
  * @description This component renders a number and two buttons which can increment/decrement said number.
  * 
  * @author [Miles Morales, Steve Rogers]
- * @public
- * @extends {React.FunctionComponent<ICounterProps>}
  * @param {ICounterProps} props - The props for the component
  * @param {number} props.initialValue - The initial value for the counter to start at 
  *
