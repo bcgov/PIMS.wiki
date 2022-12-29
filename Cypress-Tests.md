@@ -2,9 +2,11 @@
 [Cypress](https://www.cypress.io/) is a testing framework that we are using for End to End testing.
 
 ### Writing Tests
-Please read up on [Cypress Best Practices](https://docs.cypress.io/guides/references/best-practices) before creating a test.  
+Read up on [Cypress Best Practices](https://docs.cypress.io/guides/references/best-practices) before creating a test.  
 One of the key points here, is that we want to clean up tests before the tests happen.  
 For an example, look at `frontend/cypress/e2e/DisposalProjects/createDraft.cy.ts`
+
+Read our [Commenting Standards](https://github.com/bcgov/PIMS/wiki/Commenting-Standards#cypress) for Cypress Tests.
 
 **Selecting Elements:**  
 Every test you write will include selectors for elements. To save yourself a lot of headaches, you should write selectors that are resilient to changes.
