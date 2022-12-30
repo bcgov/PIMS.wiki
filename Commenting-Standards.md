@@ -204,8 +204,9 @@ Example:
 
 ``` Typescript
 /**
- * An interface that represents a vehicle.
+ * @description An interface that represents a vehicle.
  *
+ * @author [Zach Bourque]
  * @interface
  */
 export interface IVehicle {
