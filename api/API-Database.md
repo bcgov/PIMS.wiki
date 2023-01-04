@@ -121,19 +121,32 @@ The following example creates SQL scripts for all migrations after the Initial m
 dotnet ef migrations script 20180904195021_Initial
 ```
 
+
 ### Creating New Database Migrations
 
 To add a new database code migration do the following;
 
-Go to the `/backend/dal` folder. Enter the name of the migration you want to create `[name]`.
+In your command terminal, cd to the root folder and type the following where n is the name of the migration or version number that you want to create `[name]`.
 
 ```bash
-dotnet ef migrations add [name]
+make db-add n=[name]
+```
+This command will then create 2 new files, a "[name].Designer.cs" and a "[name].cs" as well as a modified "PimsContextModelSnapshot.cs" file. You can most likely discard the changes to the modified "PimsContextModelSnapshot.cs" file, unless you had made some structural changes to one of the models of the database which would be reflected in that file.
+
+Then add the appropriate folders for this migration to place your SQL scripts, by using the following folder structure where {name} is the same "version number" you had used in the previous step:
+
+```bash
+mkdir backend/dal/Migrations/{name}/Up/PostUp
+mkdir backend/dal/Migrations/{name}/Down/PostDown
 ```
 
-You should then edit the migration you created `[20200204191656_name].cs` to inherit from PIMS `SeedMigration` class. 
+```diff
+-**Note: the folders Up/PostUp & Down/PostDown are case sensitive and need to be in "Pascal Case" format.**
+```
 
-*This will enable running SQL scripts during migration, for either complex database changes, or seed data.*
+Finally, add your SQL script for **Up** (upgrade) and **Down** (rollback). **If the need to revert the database to the previous state is not necessary such as updating records that contained incorrect data, then there is no need to create the "Down/PostDown" folders.** 
+
+*On a side note, the auto-generated file "[name].cs" will enable running SQL scripts during migration, for either complex database changes, or seed data.*
 
 ```csharp
 using System;
