@@ -126,7 +126,7 @@ dotnet ef migrations script 20180904195021_Initial
 
 To add a new database code migration do the following;
 
-In your command terminal, cd to the root folder and type the following where n is the name of the migration or version number that you want to create `[name]`.
+In your command terminal, cd to the root folder and type the following where n is the name of the migration or version number that you want to create:
 
 ```bash
 make db-add n=[name]
@@ -144,7 +144,32 @@ mkdir backend/dal/Migrations/{name}/Down/PostDown
 -**Note: the folders Up/PostUp & Down/PostDown are case sensitive and need to be in "Pascal Case" format.**
 ```
 
-Finally, add your SQL script for **Up** (upgrade) and **Down** (rollback). **If the need to revert the database to the previous state is not necessary such as updating records that contained incorrect data, then there is no need to create the "Down/PostDown" folders.** 
+Finally, add your SQL script for **Up** (upgrade) and **Down** (for rollback scripts if needed). **If the need to revert the database to the previous state is not necessary such as updating records that contained incorrect data, then there is no need to create the "Down/PostDown" folders.** 
+The naming convention for your SQL scripts generally start with 01-{TableName.sql} as a database migration may contain more than one script and will run in sequential order. 
+```diff
+-Please see /backend/dal/Migrations for the history of all migrations done or you can look in the database table called "__EFMigrationsHistory". 
+-If your "__EFMigrationsHistory" database table is not up to date with the latest migration version/s just run "make db-update".
+```
+
+You can then test your "migration" by running the command:
+
+```bash
+make db-update
+```
+"make db-update" will run any migration/s on your local machine if it detects that the table "__EFMigrationsHistory" is out of date and does not contain the "version number" or name of the migration that you had created.
+
+In the case you need to rollback your migration because it didn't work you can use this command:
+
+```bash
+make db-rollback n={name or version number} to rollback your database to a specific version
+```
+
+```diff
+-**Note: All these make db commands actually call a dotnet ef database specific function which you can also see in the main Makefile in the root PIMS directory. 
+```
+
+Also for reference is the CLI documentation [here](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)
+
 
 *On a side note, the auto-generated file "[name].cs" will enable running SQL scripts during migration, for either complex database changes, or seed data.*
 
