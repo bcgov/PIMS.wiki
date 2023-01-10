@@ -126,7 +126,7 @@ dotnet ef migrations script 20180904195021_Initial
 
 To add a new database code migration do the following;
 
-In your command terminal, cd to the root folder and type the following where n is the name of the migration or version number that you want to create:
+In your command terminal, cd to the root folder and type the following where `[name]` is the name of the migration or version number that you want to create:
 
 ```bash
 make db-add n=[name]
