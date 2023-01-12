@@ -1,5 +1,3 @@
-# Development
-
 Development is currently supported through the use of Docker containers, and or local development with VS Code and Visual Studio 2019. Although any IDE that supports the languages should work.
 
 ### 1) Install Git
