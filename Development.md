@@ -67,6 +67,16 @@ After generating the files, you may edit the randomly generated password (it's u
 ```
 ./scripts/gen-env-files.sh
 ```  
+
+You will need to obtain 3 variables from someone on the development team for the file `./backend/api/.env`.
+
+``` ENV
+# Add these to ./backend/api/.env
+Keycloak__Secret=
+Keycloak__ServiceAccount__Secret=
+Keycloak__FrontendClientId=
+```
+
 <br />
 
 ### 6) Configure Docker
