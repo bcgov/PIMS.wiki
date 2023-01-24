@@ -3,6 +3,12 @@ Development is currently supported through the use of Docker containers, and or 
 ### 1) Install Git
 If you don't already have Git installed, install it now.  
 [Git] - Make sure option for Git Bash is selected if on Windows.  
+
+(For Windows 10) Follow the instructions below to ensure console colors work correctly:
+- Right click on `Windows icon` in bottom-left of screen and select `System`.
+- Scroll down to find and click `Advanced system settings`.
+- Click on `Environment Variables...` button, then click `New...` button.
+- Add a new variable with the name `FORCE_COLOR` and the value `true`, save your changes and restart bash.
 <br />
 
 ### 2) Clone
