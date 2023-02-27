@@ -75,11 +75,11 @@ Look at the **backup-conf** Config Map.
 This information is also found within source code - [here](https://github.com/bcgov/PIMS/blob/dev/openshift/3.11/templates/backup/backup.conf)
 
 ```bash
-./backup.sh -r mssql=pimd-db-prod:1433/pims
+./backup.sh -r mssql=pims-database:1433/pims
 ```
 
 You can also specify a specific backup to restore with the `-f {backup name}` parameter.
 
 ```bash
-./backup.sh -r mssql=pimd-db-prod:1433/pims -f {backup name/path}
+./backup.sh -r mssql=pims-database:1433/pims -f {backup name/path}
 ```
