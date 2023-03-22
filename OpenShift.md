@@ -101,12 +101,10 @@
 - Has tags `dev`, `test`, and `latest`.
 
 ## SSL Cert
-1)	Login to your Openshift project using the oc cli, and download a copy of the route: "pims-app" from the prod namespace as a backup.
-2)	Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. 
-The command below will create a new file called pims-app-2022.yaml in your current directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want.
-oc get route pims-app -o yaml > pims-app-2022.yaml
-3)	Next open the newly created file in the previous step and delete the unnecessary fields in the : uid, resourceVersion, creationTimestamp, annotations, managedFields section (this one is long), status section (at the bottom). These fields will be automatically generated when the route gets “re-applied”.
-4)	When replacing the new caCertificate, certificate, and key fields you can use this syntax shown below and then copy and paste the entire certificate/s into each section.
+- Login to your Openshift project using the oc cli, and download a copy of the route: "pims-app" from the prod namespace as a backup.
+- Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. The command below will create a new file called pims-app-2022.yaml in your current directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want. `oc get route pims-app -o yaml > pims-app-2022.yaml`
+- Next open the newly created file in the previous step and delete the unnecessary fields in the : uid, resourceVersion, creationTimestamp, annotations, managedFields section (this one is long), status section (at the bottom). These fields will be automatically generated when the route gets “re-applied”.
+- When replacing the new caCertificate, certificate, and key fields you can use this syntax shown below and then copy and paste the entire certificate/s into each section.
 The pipe operator with the dash |- is yaml syntax which recognizes a multi-line string, so you don’t need to convert the certificate into one long string.
 caCertificate: |-
       -----BEGIN CERTIFICATE-----
@@ -115,15 +113,15 @@ caCertificate: |-
       IHd3dy5lbnRydXN0Lm5ldC9sZWdhbC10ZXJtczE5MDcGA1UECxMwKGMpIDIwMDkg
       ...
 
-5)	Once the new certs have been copied and pasted into the yaml file, save it, then do a dry run using the following command:
-oc apply -f pims-app-2022.yaml --dry-run=client
+- Once the new certs have been copied and pasted into the yaml file, save it, then do a dry run using the following command:
+  - `oc apply -f pims-app-2022.yaml --dry-run=client`
 
-If the dry run was successfully, you should see the following with no errors:
-route.route.openshift.io/pims-app configured (dry run)
-6)	As long as there are no errors, you should be able to “apply” the new yaml which will update the route in openshift:
-oc apply -f pims-app-2022.yaml
+  - If the dry run was successfully, you should see the following with no errors:
+    - `route.route.openshift.io/pims-app configured (dry run)`
+  - As long as there are no errors, you should be able to “apply” the new yaml which will update the route in openshift:
+  - `oc apply -f pims-app-2022.yaml`
 
-If the apply was successful you will see an output similar to below:
-route.route.openshift.io/pims-app configured
+  - If the apply was successful you will see an output similar to below:
+    - `route.route.openshift.io/pims-app configured`
 
 
