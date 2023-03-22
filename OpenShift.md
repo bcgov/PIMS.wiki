@@ -101,6 +101,14 @@
 - Has tags `dev`, `test`, and `latest`.
 
 ## SSL Cert
+- Before the SSL certificate for the production site expires (usually a month in advance), we should get contacted by someone at IMB operations who will send us three files for renewing the certificate:
+  
+| Route field                | Source file        |
+| -------------------------- | ------------------ |
+| Certificate                | pims.gov.bc.ca.txt |
+| Private Key                | pims.gov.bc.ca.key |
+| CA Certificate             | L1KChain.txt       |
+
 - Login to your Openshift project using the oc cli, and download a copy of the "**pims-app**" route yaml file from the prod namespace as a backup.
 - Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. The command below will create a new file called **pims-app-2022.yaml** in your current directory which in our case was the root directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want, in this case it's named: pims-app-2022.yaml. Once this file is created, we will need to "clean up" and get rid of some unnecessary fields.
   - `oc get route pims-app -o yaml > pims-app-2022.yaml`
