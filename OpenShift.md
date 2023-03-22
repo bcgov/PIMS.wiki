@@ -87,7 +87,7 @@
 
 **Tagging Images**:
 - In OpenShift, copy login command from the account dropdown in the top right corner of the dashboard.
-- In a terminal with oc CLI installed, paste and run the login command.
+- In a terminal with oc CLI tool installed, paste and run the login command.
 - Make sure you are in the tools namespace by executing `oc project 354028-tools`.
 - Tag an image using `oc tag <image> <imagestream>:<tag>`
   - Where `<image>` is the image and tag you want to use, such as a Docker image,  
