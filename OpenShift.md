@@ -101,10 +101,11 @@
 - Has tags `dev`, `test`, and `latest`.
 
 ## SSL Cert
-- Login to your Openshift project using the oc cli, and download a copy of the "pims-app" route yaml file from the prod namespace as a backup.
-- Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. The command below will create a new file called pims-app-2022.yaml in your current directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want. `oc get route pims-app -o yaml > pims-app-2022.yaml`
-- Next open the newly created file in the previous step and delete the unnecessary fields in the : uid, resourceVersion, creationTimestamp, annotations, managedFields section (this one is long), status section (at the bottom). These fields will be automatically generated when the route gets “re-applied”.
-- When replacing the new caCertificate, certificate, and key fields you can use this syntax shown below and then copy and paste the entire certificate/s into each section. The pipe operator with the dash `|-` is yaml syntax which recognizes a multi-line string, so you don’t need to convert the certificate into one long string.
+- Login to your Openshift project using the oc cli, and download a copy of the "**pims-app**" route yaml file from the prod namespace as a backup.
+- Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. The command below will create a new file called **pims-app-2022.yaml** in your current directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want, in this case it's named: pims-app-2022.yaml.
+  - `oc get route pims-app -o yaml > pims-app-2022.yaml`
+- Next open the newly created file in the previous step and delete the unnecessary fields in the **pims-app-2022.yaml** file: **uid, resourceVersion, creationTimestamp, annotations, managedFields section** (this one is long), **status section** (at the bottom). These fields will be automatically generated when the route gets “re-applied”.
+- When replacing the new **caCertificate**, **certificate**, and **key** fields you can use this syntax shown below and then copy and paste the entire certificate/s into each section. The pipe operator with the dash `|-` is yaml syntax which recognizes a multi-line string, so you don’t need to convert the certificate into one long string.
 ```yaml
    caCertificate: |-
       -----BEGIN CERTIFICATE-----
