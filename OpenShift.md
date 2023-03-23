@@ -115,7 +115,7 @@
 - Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. The command below will create 2 new files called **pims-api-2022.yaml** and **pims-app-2022.yaml**, based on the existing **pims-api** and **pims-app** routes, in your current directory which in our case was the root directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want, in this case it's named: pims-app-2022.yaml. Once this file is created, we will need to "clean up" and get rid of some unnecessary fields.
   - `oc get route pims-api -o yaml > pims-api-2022.yaml`
   - `oc get route pims-app -o yaml > pims-app-2022.yaml`
-- Next open the newly created file in the previous step and delete the unnecessary fields in the **pims-app-2022.yaml** file: **uid, resourceVersion, creationTimestamp, annotations, managedFields section** (this one is long), **status section** (at the bottom). These fields will be automatically generated when the route gets “re-applied”.
+- Next open the newly created file/s in the previous step and delete the unnecessary fields and sections in the yaml files: **uid, resourceVersion, creationTimestamp, annotations, managedFields section** (this one is long), **status section** (at the bottom). These fields will be automatically generated when the route gets “re-applied”.
 - When replacing the new **caCertificate**, **certificate**, and **key** fields you can use this syntax shown below and then copy and paste the entire certificate/s into each section. The pipe operator with the dash `|-` is yaml syntax which recognizes a multi-line string, so you don’t need to convert the certificate into one long string.
 ```yaml
    caCertificate: |-
@@ -127,6 +127,17 @@
 ```
 
 - Once the new certs have been copied and pasted into the yaml file, save it, then do a dry run using the following command:
+  - `oc apply -f pims-api-2022.yaml --dry-run=client`
+
+  - If the dry run was successfully, you should see the following with no errors:
+    - `route.route.openshift.io/pims-api configured (dry run)`
+  - As long as there are no errors, you should be able to “apply” the new yaml which will update the route in openshift:
+  - `oc apply -f pims-api-2022.yaml`
+
+  - If the apply was successful you will see an output similar to below:
+    - `route.route.openshift.io/pims-api configured`
+
+  - You can then follow the same steps to apply the updated yaml to the pims-app
   - `oc apply -f pims-app-2022.yaml --dry-run=client`
 
   - If the dry run was successfully, you should see the following with no errors:
@@ -135,6 +146,4 @@
   - `oc apply -f pims-app-2022.yaml`
 
   - If the apply was successful you will see an output similar to below:
-    - `route.route.openshift.io/pims-app configured`
-
 
