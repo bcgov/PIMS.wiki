@@ -102,11 +102,13 @@
 
 ## SSL Cert
 - Before the SSL certificate for the production site expires (usually a month in advance), we should get contacted by someone at IMB operations who will send us three files for renewing the certificate: **pims.gov.bc.ca.txt**, **pims.gov.bc.ca.key**, and **L1KChain.txt**. 
+- Basically there are 2 routes in the production namespace: **pims-api** & **pims-app** that we need to "modify" and update the 3 fields corresponding to the **Certificate**, **CA Certificate**, and  **Key**  fields in the yaml of the routes. 
+- What we will be doing in the next steps will be to download the existing routes for the app and the api to our local machines so that we can update those 3 fields mentioned above with the new files that contain the new public and private keys. The final steps will be to "apply" the new route which will update the 2 routes in our production environment.
   
 | Field to Modify in Yaml    | File Name          |
 | -------------------------- | ------------------ |
 | Certificate                | pims.gov.bc.ca.txt |
-| Private Key                | pims.gov.bc.ca.key |
+| Key (Private Key)          | pims.gov.bc.ca.key |
 | CA Certificate             | L1KChain.txt       |
 
 - Login to your Openshift project using the oc cli, and download a copy of the "**pims-app**" route yaml file from the prod namespace as a backup.
