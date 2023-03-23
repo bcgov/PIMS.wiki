@@ -102,7 +102,7 @@
 
 ## SSL Cert
 - Before the SSL certificate for the production site expires (usually a month in advance), we should get contacted by someone at IMB operations who will send us three files for renewing the certificate: **pims.gov.bc.ca.txt**, **pims.gov.bc.ca.key**, and **L1KChain.txt**. 
-- Basically there are 2 routes in the production namespace: **pims-api** & **pims-app** that we need to "modify" and update the 3 fields corresponding to the **Certificate**, **CA Certificate**, and  **Key**  fields in the yaml of the routes. 
+- Basically there are 2 routes in the production namespace: **pims-api** & **pims-app** that we will need to "modify" in order to update the 3 fields corresponding to the **Certificate**, **CA Certificate**, and  **Key** fields that are contained within the yaml of the routes. 
 - What we will be doing in the next steps will be to download the existing routes for the app and the api to our local machines so that we can update those 3 fields mentioned above with the new files that contain the new public and private keys. The final steps will be to "apply" the new route which will update the 2 routes in our production environment.
   
 | Field to Modify in Yaml    | File Name          |
@@ -111,8 +111,9 @@
 | Key (Private Key)          | pims.gov.bc.ca.key |
 | CA Certificate             | L1KChain.txt       |
 
-- Login to your Openshift project using the oc cli, and download a copy of the "**pims-app**" route yaml file from the prod namespace as a backup.
-- Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. The command below will create a new file called **pims-app-2022.yaml** in your current directory which in our case was the root directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want, in this case it's named: pims-app-2022.yaml. Once this file is created, we will need to "clean up" and get rid of some unnecessary fields.
+- Login to your Openshift project using the oc cli, and download a copy of the "**pims-app**" and the  "**pims-api**" routes yaml files from the prod namespace as a backup.
+- Then use the command below to create a copy of the route on your local machine which will be used when applying the new cert. The command below will create 2 new files called **pims-api-2022.yaml** and **pims-app-2022.yaml**, based on the existing **pims-api** and **pims-app** routes, in your current directory which in our case was the root directory, the -o yaml outputs the yaml of the route into a new file which you can name whatever you want, in this case it's named: pims-app-2022.yaml. Once this file is created, we will need to "clean up" and get rid of some unnecessary fields.
+  - `oc get route pims-api -o yaml > pims-api-2022.yaml`
   - `oc get route pims-app -o yaml > pims-app-2022.yaml`
 - Next open the newly created file in the previous step and delete the unnecessary fields in the **pims-app-2022.yaml** file: **uid, resourceVersion, creationTimestamp, annotations, managedFields section** (this one is long), **status section** (at the bottom). These fields will be automatically generated when the route gets “re-applied”.
 - When replacing the new **caCertificate**, **certificate**, and **key** fields you can use this syntax shown below and then copy and paste the entire certificate/s into each section. The pipe operator with the dash `|-` is yaml syntax which recognizes a multi-line string, so you don’t need to convert the certificate into one long string.
