@@ -101,9 +101,9 @@
 - Has tags `dev`, `test`, and `latest`.
 
 ## SSL Cert
-- Before the SSL certificate for the production site expires (usually a month in advance), we should get contacted by someone at IMB operations who will send us three files for renewing the certificate:
+- Before the SSL certificate for the production site expires (usually a month in advance), we should get contacted by someone at IMB operations who will send us three files for renewing the certificate: **pims.gov.bc.ca.txt**, **pims.gov.bc.ca.key**, and **L1KChain.txt**. 
   
-| Route field                | Source file        |
+| Field to Modify in Yaml    | File Name          |
 | -------------------------- | ------------------ |
 | Certificate                | pims.gov.bc.ca.txt |
 | Private Key                | pims.gov.bc.ca.key |
