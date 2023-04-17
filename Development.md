@@ -58,10 +58,14 @@ brew install coreutils
 ```
 <br />
 
-### 4) Install dotnet-ef
+### 4) Install dotnet-ef (Since we've upgraded to .NET version 6, we should install at least dotnet-ef version 6.0.15)
 Install dotnet-ef
 ```
-dotnet tool install --global dotnet-ef --version 5.0.6
+dotnet tool install --global dotnet-ef --version 6.0.15
+```
+or the following command will install the latest version of dotnet-ef (As of April 17, 2023 it is version 7.0.5)
+```
+dotnet tool install --global dotnet-ef 
 ```
 <br />
 
