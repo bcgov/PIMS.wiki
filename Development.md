@@ -105,6 +105,7 @@ Configure Docker Desktop
 
 ### 8) Setup Application
 Use **make** to set up the containers. 
+**If you run into this error: `"failed size validation: 121295976 != 141401206: failed precondition"` while running either the make setup or restart commands, you may need to turn off your vpn.**
 ```
 make setup
 ```  
