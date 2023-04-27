@@ -24,6 +24,12 @@
 - Builds and deploys to `DEV`.
 - Automatically triggered when merging to `dev` branch.
 
+1. A pull request is merged to the `dev` branch.
+2. Currently, there is two webhooks in the GitHub repo that trigger when a push or pull request are made. These are `http://pims-tekton.apps.silver.devops.gov.bc.ca/hooks/api` and `http://pims-tekton.apps.silver.devops.gov.bc.ca/hooks/app`.
+3. In OpenShift, the webhooks can be found under Networking > routes as `git-webhook-pim-app` and `git-webhook-pim-api`.
+4. There routes are connected with services `el-git-pims-app` and `el-git-pims-api` which trigger the pipeline event listener.
+5. The pipeline event listeners can be found in Pipelines > Triggers > Event Listeners as `git-pims-app` and `git-pims-api`. These triggers will run the pipeline trigger templates `git-pims-app` and `git-pims-api` if changes are made to the `dev` branch in either `frontend` or `backend`.
+
 ### TEST Pipeline
 
 `master-pipeline` 
