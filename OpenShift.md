@@ -80,10 +80,10 @@
 - Outputs to `pims-app:latest` image.
 
 `pims-api.dev` :
-- Specifies Dockerfile with image for building DEV api.
+- Specifies Dockerfile with image for building DEV api. This image in the Dockerfile.ocp is referencing an image in OpenShift tools namespace.
 
 `pims-api.master` :
-- Specifies Dockerfile with image for building TEST api.
+- Specifies Dockerfile with image for building TEST api. This image in the Dockerfile.ocp is referencing an image in OpenShift tools namespace.
 
 `pims-database.dev` :
 - Specifies Dockerfile with image for building DEV database.
