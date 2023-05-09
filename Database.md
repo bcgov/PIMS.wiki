@@ -9,13 +9,23 @@ This database provides the primary data storage for the API and contains all Pro
 
 **Microsoft SQL Server** 2022
 
-## Additional Links and Information
+## Table of Contents
+- [Additional Links](#additional-links)
+- [Architectural Design](#architectural-design)
+- [OpenShift Container Memory Consumption](#openshift-container-memory-consumption)
+- [Disaster Recovery](#disaster-recovery)
+- [Enterprise Relational Diagram](#enterprise-relational-diagram)
+- [Primary Tables](#primary-tables)
+- [List Tables](#list-tables)
+- [Connecting to OpenShift Database](#connecting-to-openshift-database)
+
+## Additional Links
 
 - [SQL Server 2019](https://www.microsoft.com/en-ca/sql-server/sql-server-2019)
 - [MSSQL - Linux 2019](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-release-notes-2019?view=sql-server-ver15)
 - [MSSQL - Redhat v15](https://docs.microsoft.com/en-us/sql/linux/quickstart-install-connect-red-hat?view=sql-server-ver15)
 - [MSSQL - Linux v15](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup?view=sql-server-ver15)
-- [SQl Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16)
+- [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16)
 - [Docker Image](https://hub.docker.com/_/microsoft-mssql-server)
 
 ## Architectural Design
@@ -91,3 +101,23 @@ The following provide a way to manage lists or collections within the solution;
 | Project Status            | List of project status that represent stages a project will go through                             |
 | Project Risks             | List of project risks                                                                              |
 | Tasks                     | List of tasks to complete a process or stage. These are associated to project status and workflows |
+
+## Connecting to OpenShift Database
+
+```JSON
+"Last Editied By": "Brady Mitchell"
+"Date": "May 9th, 2023"
+```
+
+1. Download [SQL Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16) if you haven't already.
+2. In OpenShift, copy login command from the account dropdown in the top right corner of the dashboard.
+3. In a terminal with oc CLI tool installed, paste and run the login command.
+4. Be sure to use the namespace you want to connect to, such as production by executing `oc project 354028-prod`.
+5. In OpenShift, Workloads > Pods (in the namespace you wish to use), find the database pod and save its name for the next command.
+6. In terminal, execute `oc port-forward <name-of-db-pod> 22220:1433`. `22220` can be any number, it is the port on your machine to map to the `1433` port of the pod in OpenShift.
+7. In SQL Server Management Studio, in the Object Explorer on the left, click on Connect > Database Engine.
+8. Set the Server Name to `127.0.0.1,22220`.
+9. Copy the username and password from OpenShift, Workloads > Secrets > pims-database.
+10. Connect!
+
+
