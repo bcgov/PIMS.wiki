@@ -7,9 +7,7 @@ This database provides the primary data storage for the API and contains all Pro
 
 <img src="./images/logo-mssql.svg" width="50" style="float:left">
 
-**Microsoft SQL Server** 2019
-
-[Docker Image](mcr.microsoft.com/mssql/rhel/server:2019-latest)
+**Microsoft SQL Server** 2022
 
 ## Additional Links and Information
 
@@ -17,6 +15,8 @@ This database provides the primary data storage for the API and contains all Pro
 - [MSSQL - Linux 2019](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-release-notes-2019?view=sql-server-ver15)
 - [MSSQL - Redhat v15](https://docs.microsoft.com/en-us/sql/linux/quickstart-install-connect-red-hat?view=sql-server-ver15)
 - [MSSQL - Linux v15](https://docs.microsoft.com/en-us/sql/linux/sql-server-linux-setup?view=sql-server-ver15)
+- [SQl Server Management Studio](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16)
+- [Docker Image](https://hub.docker.com/_/microsoft-mssql-server)
 
 ## Architectural Design
 
