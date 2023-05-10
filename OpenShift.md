@@ -20,17 +20,27 @@
 
 ### DEV Pipeline
 
+```JSON
+"Last Editied By": "Brady Mitchell"
+"Date": "May 10th, 2023"
+```
+
 `pims-pipeline` 
 - Builds and deploys to `DEV`.
 - Automatically triggered when merging to `dev` branch.
 
 1. A pull request is merged to the `dev` branch.
 2. Currently, there is two webhooks in the GitHub repo that trigger when a push or pull request are made. These are `http://pims-tekton.apps.silver.devops.gov.bc.ca/hooks/api` and `http://pims-tekton.apps.silver.devops.gov.bc.ca/hooks/app`.
-3. In OpenShift, the webhooks can be found under Networking > routes as `git-webhook-pim-app` and `git-webhook-pim-api`.
-4. There routes are connected with services `el-git-pims-app` and `el-git-pims-api` which trigger the pipeline event listener.
+3. In OpenShift, the webhooks can be found under Networking > Routes as `git-webhook-pim-app` and `git-webhook-pim-api`.
+4. There, routes are connected with services `el-git-pims-app` and `el-git-pims-api` which trigger the pipeline event listener.
 5. The pipeline event listeners can be found in Pipelines > Triggers > Event Listeners as `git-pims-app` and `git-pims-api`. These triggers will run the pipeline trigger templates `git-pims-app` and `git-pims-api` if changes are made to the `dev` branch in either `frontend` or `backend`.
 
 ### TEST Pipeline
+
+```JSON
+"Last Editied By": "Brady Mitchell"
+"Date": "May 10th, 2023"
+```
 
 `master-pipeline` 
 - Builds and deploys to `TEST`.
@@ -47,6 +57,11 @@
 
 
 ### PROD Pipeline
+
+```JSON
+"Last Editied By": "Brady Mitchell"
+"Date": "May 10th, 2023"
+```
 
 `deploy` 
 - Deploys to `PROD`.
@@ -93,6 +108,11 @@
 
 ### Image Streams
 
+```JSON
+"Last Editied By": "Brady Mitchell"
+"Date": "May 10th, 2023"
+```
+
 **Tagging Images**:
 - In OpenShift, copy login command from the account dropdown in the top right corner of the dashboard.
 - In a terminal with oc CLI tool installed, paste and run the login command.
@@ -106,7 +126,25 @@
 - NodeJS image from RedHat for building the frontend app.
 - Has tags `dev`, `test`, and `latest`.
 
+`dotnet-aspnet-runtime` : 
+- DotNet Runtime image from Microsoft on Docker Hub for running backend api.
+- Latest used tag is `7.0`.
+
+`dotnet-sdk` :
+- DotNet SDK image from Microsoft on Docker Hub for building and compiling backend api.
+- Latest used tag is `7.0`.
+
+`mssql-rhel-server` :
+- Microsoft SQL Server from Microsoft on Docker Hub for running the database.
+- Latest used tag is `2022`.
+
 ## SSL Cert
+
+```JSON
+"Last Editied By": "Lawrence Lau"
+"Date": "April, 2023"
+```
+
 - Before the SSL certificate for the production site expires (usually a month in advance), we should get contacted by someone at IMB operations who will send us three files for renewing the certificate: **pims.gov.bc.ca.txt**, **pims.gov.bc.ca.key**, and **L1KChain.txt**. 
 - Basically there are 2 routes in the production namespace: **pims-api** & **pims-app** that we will need to "modify" in order to update the 3 fields corresponding to the **Certificate**, **CA Certificate**, and  **Key** fields that are contained within the yaml of the routes. 
 - What we will be doing in the next steps will be to download the existing routes for the app and the api to our local machines so that we can update those 3 fields mentioned above with the new files that contain the new public and private keys. The final steps will be to "apply" the new route which will update the 2 routes in our production environment.
