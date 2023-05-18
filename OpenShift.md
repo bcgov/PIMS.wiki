@@ -138,6 +138,13 @@
 - Microsoft SQL Server from Microsoft on Docker Hub for running the database.
 - Latest used tag is `2022`.
 
+`backup-mssql` :
+- MSSQL backups using plugin developed by https://github.com/BCDevOps/backup-container
+- Latest used tag is `latest`.
+- To update the latest image, there is a "buildconfig" called backup-mssql in the tools namespace in which you need to edit the yaml section for git ref which refers to which version of the backup container to use. After saving changes to the yaml file, all you need to do is start the "build" by clicking the actions tab in the top right of the backup-mssql buildconfig and then select "Start build". Once this completes the latest tag should be updated with the version that you used in the yaml file.
+- After updating the `latest` tag, to update the remaining `dev` and `prod` tags for this image, just run the following commands:
+`oc tag -n 354028-tools backup-mssql:latest backup-mssql:dev` and `oc tag -n 354028-tools backup-mssql:latest backup-mssql:prod`
+
 ## SSL Cert
 
 ```JSON
