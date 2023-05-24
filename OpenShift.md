@@ -150,7 +150,7 @@
 - MSSQL backups using plugin developed by https://github.com/BCDevOps/backup-container
 - Latest used tag is `latest`.
 - To update the latest image, there is a "buildconfig" called backup-mssql in the tools namespace in which you need to edit the yaml section for git ref which refers to which version of the backup container to use. (see build config section for backup-mssql above)
-- After updating the `latest` tag, to update the remaining `dev` and `prod` tags for this image, just run the following commands:
+- After updating the `latest` tag, to update the remaining `dev`, `test`, and `prod` tags for this image, just run the following commands:
 `oc tag -n 354028-tools backup-mssql:latest backup-mssql:dev`, `oc tag -n 354028-tools backup-mssql:latest backup-mssql:test`, and `oc tag -n 354028-tools backup-mssql:latest backup-mssql:prod`
 
 ## SSL Cert
