@@ -106,6 +106,14 @@
 `pims-database.master` :
 - Specifies Dockerfile with image for building TEST database.
 
+`backup-mssql` :
+- Specifies the Docker image to use for the mssql database backups. In the yaml file of this build config, the "dockerStrategy" section contains the url to the image that will be used during the build: 
+
+        `kind: DockerImage`
+
+        `name: 'mcr.microsoft.com/mssql/rhel/server:2022-latest'`
+- This "name" value can be updated whenever the backup-mssql image needs to be updated. After saving changes to the yaml file, all you need to do is start the "build" by clicking the actions tab in the top right of the backup-mssql buildconfig and then select "Start build". Once this completes the 'backup-mssql' image latest tag should be updated with the mssql image that you used in the yaml file.
+
 ### Image Streams
 
 ```JSON
@@ -141,9 +149,9 @@
 `backup-mssql` :
 - MSSQL backups using plugin developed by https://github.com/BCDevOps/backup-container
 - Latest used tag is `latest`.
-- To update the latest image, there is a "buildconfig" called backup-mssql in the tools namespace in which you need to edit the yaml section for git ref which refers to which version of the backup container to use. After saving changes to the yaml file, all you need to do is start the "build" by clicking the actions tab in the top right of the backup-mssql buildconfig and then select "Start build". Once this completes the latest tag should be updated with the version that you used in the yaml file.
+- To update the latest image, there is a "buildconfig" called backup-mssql in the tools namespace in which you need to edit the yaml section for git ref which refers to which version of the backup container to use. (see build config section for backup-mssql above)
 - After updating the `latest` tag, to update the remaining `dev` and `prod` tags for this image, just run the following commands:
-`oc tag -n 354028-tools backup-mssql:latest backup-mssql:dev` and `oc tag -n 354028-tools backup-mssql:latest backup-mssql:prod`
+`oc tag -n 354028-tools backup-mssql:latest backup-mssql:dev`, `oc tag -n 354028-tools backup-mssql:latest backup-mssql:test`, and `oc tag -n 354028-tools backup-mssql:latest backup-mssql:prod`
 
 ## SSL Cert
 
