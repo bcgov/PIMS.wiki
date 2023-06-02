@@ -12,7 +12,8 @@
 - [BuildConfigs](#build-configs)
 - [ImageStreams - Including tagging images](#image-streams)
 
-[Renewing an SSL Cert](#ssl-cert)
+[Renewing an SSL Cert](#ssl-cert)  
+[Testing the Production Build Locally](#testing-the-production-build-locally)
 
 <br />
 
@@ -96,8 +97,10 @@ Tasks/Steps:
 
 `pims-app-base.dev` :
 - References frontend/Dockerfile.ocp which uses vite to build the production code.
+- This Dockerfile references a `nodejs` image that can be found in ImageStreams.
 - Outputs to `pims-app-base:latest` image.
 - This output image will then be used by `pims-app.dev` during the `app-build` task/step of the `pims-pipeline`.
+- To test production build locally, reference [Testing the Production Build Locally](#testing-the-production-build-locally)
 
 `pims-app.dev` :
 - Builds nginx runtime based on `pims-app-base:latest` image.
@@ -224,4 +227,58 @@ Tasks/Steps:
   - `oc apply -f pims-app-2022.yaml`
 - If the apply was successful you will see an output similar to below:
   - `route.route.openshift.io/pims-app configured`
+
+<br />
+
+## Testing the Production Build Locally
+
+```JSON
+"Last Editied By": "Brady Mitchell"
+"Date": "June 2nd, 2023"
+```
+
+1. Set the `docker-compose.yml` file to reference the production Dockerfile by changing `Dockerfile` to `Dockerfile.ocp` under services > frontend > build > dockerfile.
+2. Add an nginx config file to the frontend directory as follows:
+
+``` CONF
+server {
+  listen 3000;
+  location / {
+    root   /usr/share/nginx/html;
+    try_files $uri /index.html;
+  }
+  location /api/ {
+    proxy_pass "http://backend:8080/";
+  }
+}
+```
+
+3. Add the following to the bottom of `frontend/Dockerfile.ocp`:
+
+``` DOCKERFILE
+## Stage 2: Nginx state for serving content
+FROM nginx:alpine-slim
+
+# copy custom nginx configuration from host to container
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Set working directory to nginx asset directory
+WORKDIR /usr/share/nginx/html
+
+# Remove default nginx static assets
+RUN rm -rf ./*
+
+# Copy static assets from builder stage
+COPY --from=build /usr/app/build .
+
+# Provide nginx directory the required permissions
+RUN chmod g+rwx /var/cache/nginx /var/run /var/log/nginx
+
+# Run nginx with global directives and daemon off
+ENTRYPOINT ["nginx", "-g", "daemon off;"]
+```
+
+4. In `frontend/Dockerfile.ocp`, change the line `EXPOSE 8080` to `EXPOSE 3000`.
+5. In `frontend/Dockerfile.ocp`, change the first line to `FROM node:18.16-bullseye-slim as build`.
+6. Run `make rebuild n=frontend` to rebuild the frontend container.
 
