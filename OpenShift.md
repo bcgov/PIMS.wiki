@@ -9,10 +9,12 @@
 - [PROD Pipeline](#prod-pipeline)
 
 [Builds](#builds)
-- [Builds Configs](#build-configs)
-- [Image Streams - Including tagging images](#image-streams)
+- [BuildConfigs](#build-configs)
+- [ImageStreams - Including tagging images](#image-streams)
 
-[Renewing an SSL cert](#ssl-cert)
+[Renewing an SSL Cert](#ssl-cert)
+
+<br />
 
 ## Pipelines
 
@@ -22,7 +24,7 @@
 
 ```JSON
 "Last Editied By": "Brady Mitchell"
-"Date": "May 10th, 2023"
+"Date": "June 2nd, 2023"
 ```
 
 `pims-pipeline` 
@@ -34,6 +36,12 @@
 3. In OpenShift, the webhooks can be found under Networking > Routes as `git-webhook-pim-app` and `git-webhook-pim-api`.
 4. There, routes are connected with services `el-git-pims-app` and `el-git-pims-api` which trigger the pipeline event listener.
 5. The pipeline event listeners can be found in Pipelines > Triggers > Event Listeners as `git-pims-app` and `git-pims-api`. These triggers will run the pipeline trigger templates `git-pims-app` and `git-pims-api` if changes are made to the `dev` branch in either `frontend` or `backend`.
+
+Tasks/Steps:
+
+`app-build` - Builds from the `pims-app-base.dev` BuildConfig and then `pims-app.dev` BuildConfig.
+
+<br />
 
 ### TEST Pipeline
 
@@ -55,6 +63,7 @@
     - Minor but significant changes to the application: `v02.04.00`
     - Patch or minor changes to the application: `v02.03.13`
 
+<br />
 
 ### PROD Pipeline
 
@@ -72,15 +81,23 @@
   - Under `Name` column (1st column on left), you should see the final entry looks something like `pims-app:v02.03.12`.
   - Use this image tag, example: `v02.03.12`.
 
+<br />
+
 ## Builds
 
 <img width="30%" src="https://user-images.githubusercontent.com/16313579/227036417-85fd7f97-5e06-4397-b563-ca199e81f0ee.PNG">
 
 ### Build Configs
 
+```JSON
+"Last Editied By": "Brady Mitchell"
+"Date": "June 2nd, 2023"
+```
+
 `pims-app-base.dev` :
-- Specifies the source image for building the DEV app.
+- References frontend/Dockerfile.ocp which uses vite to build the production code.
 - Outputs to `pims-app-base:latest` image.
+- This output image will then be used by `pims-app.dev` during the `app-build` task/step of the `pims-pipeline`.
 
 `pims-app.dev` :
 - Builds nginx runtime based on `pims-app-base:latest` image.
@@ -118,7 +135,7 @@
 
 ```JSON
 "Last Editied By": "Brady Mitchell"
-"Date": "May 10th, 2023"
+"Date": "June 2nd, 2023"
 ```
 
 **Tagging Images**:
@@ -129,10 +146,13 @@
   - Where `<image>` is the image and tag you want to use, such as a Docker image,  
     and `<imagestream>:<tag>` corresponds with an image in the `Builds` > `ImageStreams` section of OpenShift.
   - Example: `oc tag mcr.microsoft.com/mssql/server:2022-latest mssql-rhel-server:2022`.
+  - Note: For docker images you may need to first `docker pull <image>` and then `oc tag docker.io/<image> <imagestream>:<tag>`.
 
-`redhat-nodejs` :
-- NodeJS image from RedHat for building the frontend app.
-- Has tags `dev`, `test`, and `latest`.
+<br />
+
+`nodejs` :
+- NodeJS image for building the frontend app.
+- Has tag `18.16-bullseye-slim` used by `frontend/Dockerfile.ocp`
 
 `dotnet-aspnet-runtime` : 
 - DotNet Runtime image from Microsoft on Docker Hub for running backend api.
@@ -152,6 +172,8 @@
 - To update the latest image, there is a "buildconfig" called backup-mssql in the tools namespace in which you need to edit the yaml section for git ref which refers to which version of the backup container to use. (see build config section for backup-mssql above)
 - After updating the `latest` tag, to update the remaining `dev`, `test`, and `prod` tags for this image, just run the following commands:
 `oc tag -n 354028-tools backup-mssql:latest backup-mssql:dev`, `oc tag -n 354028-tools backup-mssql:latest backup-mssql:test`, and `oc tag -n 354028-tools backup-mssql:latest backup-mssql:prod`
+
+<br />
 
 ## SSL Cert
 
