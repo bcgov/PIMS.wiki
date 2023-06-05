@@ -86,7 +86,8 @@ Tasks/Steps:
   - Under `Name` column (1st column on left), you should see the final entry looks something like `pims-app:v02.03.12`.
   - Use this image tag, example: `v02.03.12`.
 
-<br />
+[Return To Top](#table-of-contents)
+<br /><br />
 
 ## Builds
 
@@ -180,7 +181,8 @@ Tasks/Steps:
 - After updating the `latest` tag, to update the remaining `dev`, `test`, and `prod` tags for this image, just run the following commands:
 `oc tag -n 354028-tools backup-mssql:latest backup-mssql:dev`, `oc tag -n 354028-tools backup-mssql:latest backup-mssql:test`, and `oc tag -n 354028-tools backup-mssql:latest backup-mssql:prod`
 
-<br />
+[Return To Top](#table-of-contents)
+<br /><br />
 
 ## SSL Cert
 
@@ -232,7 +234,8 @@ Tasks/Steps:
 - If the apply was successful you will see an output similar to below:
   - `route.route.openshift.io/pims-app configured`
 
-<br />
+[Return To Top](#table-of-contents)
+<br /><br />
 
 ## Testing the Production Build Locally
 
@@ -286,7 +289,8 @@ ENTRYPOINT ["nginx", "-g", "daemon off;"]
 5. In `frontend/Dockerfile.ocp`, change the first line to `FROM node:18.16-bullseye-slim as build`.
 6. Run `make rebuild n=frontend` to rebuild the frontend container.
 
-<br />
+[Return To Top](#table-of-contents)
+<br /><br />
 
 ## Database Backups
 
@@ -316,3 +320,6 @@ To restore a specific backup, open the terminal for in the environment which you
 `./backup.sh -r mssql=pims-database:1433/pims -f /backups/monthly/2023-05-31/pims-database-pims_2023-05-31_13-55-43`
 
 You can also run `./backup.sh -h` to get a list of all the commands that you can run. Also there is more documentation on the backup container itself: https://github.com/BCDevOps/backup-container as well as some additional documentation here: https://github.com/bcgov/PIMS/blob/dev/maintenance/RESTORE_BACKUPS.md and here: https://github.com/bcgov/PIMS/blob/dev/maintenance/BACKUP.md
+
+[Return To Top](#table-of-contents)
+<br />
