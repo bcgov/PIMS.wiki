@@ -15,6 +15,10 @@
 [Renewing an SSL Cert](#ssl-cert)  
 [Testing the Production Build Locally](#testing-the-production-build-locally)
 
+[Database backups](#backups)
+- [Database backups](#database-backups)
+- [Database restore](#database-restore)
+
 <br />
 
 ## Pipelines
@@ -282,3 +286,25 @@ ENTRYPOINT ["nginx", "-g", "daemon off;"]
 5. In `frontend/Dockerfile.ocp`, change the first line to `FROM node:18.16-bullseye-slim as build`.
 6. Run `make rebuild n=frontend` to rebuild the frontend container.
 
+
+## Backups
+In each of the Dev, Test, and Prod environments there is a "**pims-backup**" pod that you can access to view the backups and also to restore a specific backup for the PIMS database.
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/e0b3c35f-ef42-4f56-95d8-2bb405ebc281)
+
+
+### Database backups
+To view existing backups, click on the Terminal tab of the pims-backup pod, and then in the terminal type the following command:
+`./backup.sh -l`
+![image](https://github.com/bcgov/PIMS/assets/68400651/3bcec992-0187-4992-a6be-d1f362795633)
+
+You can view the configuration settings for the backup by clicking on the "Logs" tab:
+![image](https://github.com/bcgov/PIMS/assets/68400651/5103b188-03c3-4e1f-8852-96c2b453866b)
+
+All older backups will be automatically pruned.
+![image](https://github.com/bcgov/PIMS/assets/68400651/5103b188-03c3-4e1f-8852-96c2b453866b)
+
+### Database restore
+To restore a specific backup, open the terminal for in the environment which you want to restore, and run the following command:
+
+`./backup.sh -r mssql=pims-database:1433/pims -f /backups/monthly/2023-05-31/pims-database-pims_2023-05-31_13-55-43`
