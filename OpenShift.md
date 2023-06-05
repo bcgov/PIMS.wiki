@@ -18,6 +18,7 @@
 [Database Backups](#database-backups)
 - [Backups](#backups)
 - [Restore](#restore)
+- [Changing Configuration Settings](#changing-configuration-settings)
 
 <br />
 
@@ -321,6 +322,22 @@ To restore a specific backup, open the terminal for in the environment which you
 `./backup.sh -r mssql=pims-database:1433/pims -f /backups/monthly/2023-05-31/pims-database-pims_2023-05-31_13-55-43`
 
 You can also run `./backup.sh -h` to get a list of all the commands that you can run. Also there is more documentation on the backup container itself: https://github.com/BCDevOps/backup-container as well as some additional documentation here: https://github.com/bcgov/PIMS/blob/dev/maintenance/RESTORE_BACKUPS.md and here: https://github.com/bcgov/PIMS/blob/dev/maintenance/BACKUP.md
+
+### Changing Configuration Settings
+You can change the configuration of the pims-backup by modifying the pims-backup DeploymnentConfig in Openshift. For example, to create a Rocketchat integration, we can first create a Key/Value secret to store the rocketchat url in Openshift:
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/a6381671-7ec3-43cc-acae-279917df87f0)
+
+and then in the "pims-backup" deployment config you would choose that secret with the corresponding "key" to use:
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/40babf4b-3ae1-43c6-a2ad-38fc01e81edc)
+![image](https://github.com/bcgov/PIMS/assets/68400651/85935424-c74a-49c0-9560-3899de026913)
+
+After you save the "pims-backup" deployment config, it will create a new "pims-backup" pod, which you can then use the terminal tab in the pod to check the settings by viewing the logs tab:
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/9c4d48b2-ad12-44f7-ba84-1d8224837035)
+
+Note that any change to the "pims-backup" deployment config will remove the "pims-"backup" pod and will create a new pod.
 
 [Return To Top](#table-of-contents)
 <br />
