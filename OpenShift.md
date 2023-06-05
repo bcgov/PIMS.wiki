@@ -312,6 +312,7 @@ To view existing backups, click on the Terminal tab of the pims-backup pod, and 
 You can view the configuration settings for the backup by clicking on the "Logs" tab:
 ![image](https://github.com/bcgov/PIMS/assets/68400651/5103b188-03c3-4e1f-8852-96c2b453866b)
 
+A weekly backup should usually be created every Sunday at 1am, and the monthly backups should be created on the last day of the month.
 All older backups will be automatically pruned.
 
 ### Restore
