@@ -35,4 +35,10 @@ After saving this integration the **Webhook URL**, **Token**, and **Curl** field
 ### Using the Webhook
 In our case, we are using this integration with the backup container provided by Platform Services. The backup container developed and maintained by Wade Barnes was created with [Rocket Chat integration in mind](https://github.com/BCDevOps/backup-container/blob/master/README.md#using-the-webhook-integration)
 
-So, the next step is to copy the Webhook URL into a key/value secret in OpenShift which the backup container uses when it creates a backup
+So, the next step is to copy the Webhook URL into a key/value secret in OpenShift which the backup container uses when it creates a backup. We first created a new key/value secret in each namespace (dev, test, and prod) and copied the webhook url into the Value field as shown below:
+
+<img src="https://github.com/bcgov/PIMS/assets/68400651/8d5eb260-4de6-4477-9056-c2694c28982b" width="600">
+
+The next step is changing the configuration of the pims-backup deployment config so that it uses this new webhook. To do that, go to Deployment Configs in Openshift and then click on the pims-backup (there should only be one). Then select the "Environment" tab and scroll down to the WEBHOOK_URL section, in our case we changed it to get the webhook url from the "rocketchat-dev-backup" secret which was created in the previous step.
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/bca329d1-3ad6-4d6f-b37e-97f74efb4dc4)
