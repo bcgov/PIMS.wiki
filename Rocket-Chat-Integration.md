@@ -1,0 +1,32 @@
+
+![rocketchat](https://github.com/bcgov/PIMS/assets/68400651/ab9ee521-c941-4ff3-969c-e2c39594f68c)
+
+## Table of Contents
+
+[RocketChat Integration](#rocketchat-integrations)
+- [Creating an Integration](#creating-an-integration)
+- [TEST Pipeline](#test-pipeline)
+- [TEST Pipeline](#test-pipeline)
+- [TEST Pipeline](#test-pipeline)
+- [PROD Pipeline](#prod-pipeline)
+
+## RocketChat Integrations
+![image](https://github.com/bcgov/PIMS/assets/68400651/0f4a9ff5-70a2-48d7-8a1d-2b628c8bdc1b)
+
+Below is an example of how to create a Rocketchat integration using an incoming webhook.
+
+### Creating an Integration
+When creating an "incoming" integration, you need to click on the 3 dots on the top right of the left side panel:
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/9f346f8a-d410-423b-b34e-44823d47bcc2)
+
+Next click on the Integrations as shown below and then you will need to click the "New" button at the top right of the screen to create a new integration:
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/cd49f09d-1479-4552-8897-c87c67ea39ee)
+
+You will need to "enable" this integration, and enter the following fields highlighted in yellow below, (note: that you will need to have already created the channel to use in this integration). We are using the user "rocket.cat" as the generic username that this integration will post as. You will also need to add the user "rocket.cat" to your channel in order for it to be able to post to your channel.
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/92a4d9fb-7ea7-476a-bedd-052018e7367b)
+
+
+
