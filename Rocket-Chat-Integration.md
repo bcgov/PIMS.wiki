@@ -5,15 +5,12 @@
 
 [RocketChat Integration](#rocketchat-integrations)
 - [Creating an Integration](#creating-an-integration)
-- [TEST Pipeline](#test-pipeline)
-- [TEST Pipeline](#test-pipeline)
-- [TEST Pipeline](#test-pipeline)
-- [PROD Pipeline](#prod-pipeline)
+- [Using the Webhook](#using-the-webhook)
 
 ## RocketChat Integrations
 ![image](https://github.com/bcgov/PIMS/assets/68400651/0f4a9ff5-70a2-48d7-8a1d-2b628c8bdc1b)
 
-Below is an example of how to create a Rocketchat integration using an incoming webhook.
+Below is an example of how to create a Rocketchat integration with the [backup container service](https://github.com/BCDevOps/backup-container) using an incoming webhook.
 
 ### Creating an Integration
 When creating an "incoming" integration, you need to click on the 3 dots on the top right of the left side panel:
@@ -29,4 +26,13 @@ You will need to "enable" this integration, and enter the following fields highl
 ![image](https://github.com/bcgov/PIMS/assets/68400651/92a4d9fb-7ea7-476a-bedd-052018e7367b)
 
 
+You may need to create your own script, but in our case we used this script which was provided in the backup container [source code](https://github.com/BCDevOps/backup-container/blob/master/scripts/ocp4/rocket.chat.integration.js)
+All we needed to do is copy and paste that javascript code into the "Script" field as shown below and toggle the "Script Enabled" to enable it.
+![image](https://github.com/bcgov/PIMS/assets/68400651/23495825-4936-4840-a22b-6722329f78c6)
 
+After saving this integration the **Webhook URL**, **Token**, and **Curl** fields will be automatically generated and populated in this integration.
+
+### Using the Webhook
+In our case, we are using this integration with the backup container provided by Platform Services. The backup container developed and maintained by Wade Barnes was created with [Rocket Chat integration in mind](https://github.com/BCDevOps/backup-container/blob/master/README.md#using-the-webhook-integration)
+
+So, the next step is to copy the Webhook URL into a key/value secret in OpenShift which the backup container uses when it creates a backup
