@@ -325,7 +325,13 @@ To restore a specific backup, open the terminal for in the environment which you
 You can also run `./backup.sh -h` to get a list of all the commands that you can run. Also there is more documentation on the backup container itself: https://github.com/BCDevOps/backup-container as well as some additional documentation here: https://github.com/bcgov/PIMS/blob/dev/maintenance/RESTORE_BACKUPS.md and here: https://github.com/bcgov/PIMS/blob/dev/maintenance/BACKUP.md
 
 ### Changing Configuration Settings
-You can change the configuration of the pims-backup by modifying the pims-backup DeploymnentConfig in Openshift. For example, to create a Rocketchat integration, we can first create a Key/Value secret to store the rocketchat url in Openshift:
+You can change the configuration of the pims-backup by modifying the pims-backup DeploymnentConfig "Environment" variables in Openshift. For example, you can set the number of daily (DAILY_BACKUPS), weekly (WEEKLY_BACKUPS), and monthly (MONTHLY_BACKUPS) backups in the deployment config as well as the total number of backups to keep (NUM_BACKUPS is optional). 
+
+![image](https://github.com/bcgov/PIMS/assets/68400651/b292bb18-b46d-4fc3-bb73-312552592c25)
+
+Once you save the deployment config, it will terminate the existing pims-backup pod and create a new one with the new configuration changes.
+
+To set the "create a Rocketchat integration you can set the WEBHOOK_URL variable, but first you will need to create a Key/Value secret to store the rocketchat url in Openshift:
 
 ![image](https://github.com/bcgov/PIMS/assets/68400651/a6381671-7ec3-43cc-acae-279917df87f0)
 
