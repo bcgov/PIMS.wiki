@@ -247,7 +247,7 @@ Tasks/Steps:
 ```
 
 1. Set the `docker-compose.yml` file to reference the production Dockerfile by changing `Dockerfile` to `Dockerfile.ocp` under services > frontend > build > dockerfile.
-2. Add an nginx config file to the frontend directory as follows:
+2. Add an `nginx.conf` config file to the frontend directory as follows:
 
 ``` CONF
 server {
