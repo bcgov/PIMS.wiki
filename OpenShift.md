@@ -243,53 +243,10 @@ Tasks/Steps:
 
 ```JSON
 "Last Editied By": "Brady Mitchell"
-"Date": "June 2nd, 2023"
+"Date": "June 15th, 2023"
 ```
 
-1. Set the `docker-compose.yml` file to reference the production Dockerfile by changing `Dockerfile` to `Dockerfile.ocp` under services > frontend > build > dockerfile.
-2. Add an `nginx.conf` config file to the frontend directory as follows:
-
-``` CONF
-server {
-  listen 3000;
-  location / {
-    root   /usr/share/nginx/html;
-    try_files $uri /index.html;
-  }
-  location /api/ {
-    proxy_pass "http://backend:8080/";
-  }
-}
-```
-
-3. Add the following to the bottom of `frontend/Dockerfile.ocp`:
-
-``` DOCKERFILE
-## Stage 2: Nginx state for serving content
-FROM nginx:alpine-slim
-
-# copy custom nginx configuration from host to container
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-# Set working directory to nginx asset directory
-WORKDIR /usr/share/nginx/html
-
-# Remove default nginx static assets
-RUN rm -rf ./*
-
-# Copy static assets from builder stage
-COPY --from=build /app/build .
-
-# Provide nginx directory the required permissions
-RUN chmod g+rwx /var/cache/nginx /var/run /var/log/nginx
-
-# Run nginx with global directives and daemon off
-ENTRYPOINT ["nginx", "-g", "daemon off;"]
-```
-
-4. In `frontend/Dockerfile.ocp`, change the line `EXPOSE 8080` to `EXPOSE 3000`.
-5. In `frontend/Dockerfile.ocp`, change the first line to `FROM node:18.16-bullseye-slim as build`.
-6. Run `make rebuild n=frontend` to rebuild the frontend container.
+To test the production build (as it would be in OpenShift) on your local machine, change `target: dev` to `target: prod` under the `frontend` service in `docker-compose.yml`. Run `make npm-refresh` or `make rebuild n=frontend` to rebuild the frontend.
 
 [Return To Top](#table-of-contents)
 <br /><br />
