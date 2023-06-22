@@ -50,7 +50,7 @@ C:\ProgramData\chocolatey\lib\make\bin
 - Save and close tabs.
 <br />
 
-### MacOS Only (will not work on M1)
+### MacOS Only
 - [Homebrew]
 - Install **coreutils** with command
 ```
