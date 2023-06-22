@@ -127,8 +127,7 @@ It will take the app a few minutes to load. The app container console will displ
 [Open Application in Browser] (```localhost:3000```)  
 If the app is stuck on the loading animation, refresh the page.  
 
-Login with any of the following 4 usernames and the password "```password```".  
-Usernames: ```admin```, ```rem```, ```sres```, or ```sresfm```.  
+Login with your idir account. 
 
 If everything is working correctly, you should see colourful blips on the map that represent properties.  
 
