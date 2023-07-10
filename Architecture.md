@@ -18,7 +18,7 @@ Additionally there is a 3rd party dependency with Leaflet for GIS maps and funct
 
 ## API Architecture
 
-The back-end application is a .NET Core 3.1 RESTful API app. It is hosted in a Linux container. It uses Keycloak for authentication and authorization. Communication to it requires a JWT Bearer token.
+The back-end application is a .NET Core 7 RESTful API app. It is hosted in a Linux container. It uses Keycloak for authentication and authorization. Communication to it requires a JWT Bearer token.
 
 The API is connected to an Microsoft SQL database hosted in a Linux container.
 
