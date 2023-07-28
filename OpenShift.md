@@ -258,6 +258,7 @@ To test the production build (as it would be in OpenShift) on your local machine
 "Date": "June, 2023"
 ```
 
+Database backups are created every morning at 1am in Dev, Test, and in Prod. There are daily, weekly, and monthly backups, and only the most recent 3 daily backups, 1 weekly, and 1 monthly backup are retained.
 In each of the Dev, Test, and Prod environments there is a "**pims-backup**" pod that you can access to either view the backups or to manually restore a specific backup for the PIMS database.
 
 ![image](https://github.com/bcgov/PIMS/assets/68400651/e0b3c35f-ef42-4f56-95d8-2bb405ebc281)
