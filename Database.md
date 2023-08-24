@@ -56,8 +56,7 @@ This service is fully configurable and also provides a way to adhoc backup, veri
 
 ### Enterprise Relational Diagram
 
-![database](images/db-erd.png)
-
+![PIMS_ER_Diagram#1.pdf](https://github.com/bcgov/PIMS/files/12432147/PIMS_ER_Diagram.1.pdf)
 
 ## Object Information
 
