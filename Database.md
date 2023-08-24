@@ -56,10 +56,11 @@ This service is fully configurable and also provides a way to adhoc backup, veri
 
 ### Enterprise Relational Diagram
 
-![database](images/db-erd.png)
+[PIMS_ER_Diagram#1.pdf](https://github.com/bcgov/PIMS/files/12432112/PIMS_ER_Diagram.1.pdf)
 
 
 ## Object Information
+
 
 As the current primary purpose of the PIMS DB is to manage inventory of properties, the structure revolves around the the two property objects **Parcels** and **Buildings**.
 A Parcel object represents land, and it can contain many Building objects.
