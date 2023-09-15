@@ -144,8 +144,8 @@ Tasks/Steps:
 ### Image Streams
 
 ```JSON
-"Last Editied By": "Brady Mitchell"
-"Date": "June 2nd, 2023"
+"Last Editied By": "Sharala Perumal"
+"Date": "Sept 15th, 2023"
 ```
 
 **Tagging Images**:
@@ -155,14 +155,14 @@ Tasks/Steps:
 - Tag an image using `oc tag <image> <imagestream>:<tag>`
   - Where `<image>` is the image and tag you want to use, such as a Docker image,  
     and `<imagestream>:<tag>` corresponds with an image in the `Builds` > `ImageStreams` section of OpenShift.
-  - Example: `oc tag mcr.microsoft.com/mssql/server:2022-latest mssql-rhel-server:2022`.
+  - Example: `oc tag docker.io/node:18.17.1-bullseye-slim nodejs:18.17.1-bullseye-slim`.
   - Note: For docker images you may need to first `docker pull <image>` and then `oc tag docker.io/<image> <imagestream>:<tag>`.
 
 <br />
 
 `nodejs` :
 - NodeJS image for building the frontend app.
-- Has tag `18.16-bullseye-slim` used by `frontend/Dockerfile.ocp`
+- Has tag `18.17.1-bullseye-slim` used by `frontend/Dockerfile.ocp`
 
 `dotnet-aspnet-runtime` : 
 - DotNet Runtime image from Microsoft on Docker Hub for running backend api.
