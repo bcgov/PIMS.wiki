@@ -156,13 +156,14 @@ make help
 | setup         | Setup local container environment, initialize keycloak and database |
 | build         | Builds the local containers                                         |
 | up            | Runs the local containers                                           |
+| up-dev        | Runs the local containers, but uses the frontend-dev container.     |
 | stop          | Stops the local containers                                          |
 | down          | Stops the local containers and removes them                         |
 | restart       | Restart local docker environment                                    |
 | refresh       | Recreates local docker environment                                  |
 | clean         | Removes local containers, images, volumes, etc                      |
-| npm-clean     | Removes local containers, images, volumes for frontend              |
-| npm-refresh   | Cleans and rebuilds the frontend to handle npm changes              |
+| npm-clean     | Removes local containers, images, volumes for frontend-dev          |
+| npm-refresh   | Cleans and rebuilds the frontend-dev container and cache to handle npm changes  |
 | db-migrations | Display a list of the database migrations                           |
 | db-add        | Create and add a new database migration (n={migration})             |
 | db-update     | Update the database with the latest migration                       |
