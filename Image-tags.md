@@ -2,6 +2,6 @@
 | Target | Latest Build Image Tag | Deployed Image Tag in DEV | Deployed Image Tag in TEST | Deployed Image Tag in PROD |
 |:------------:|:------------:|:------------:|:------------:|:------------:|
 | API | 1913 | 1913 | - | - |
-| APP | 1920 | 1919 | - | - |
+| APP | 1920 | 1920 | - | - |
 
 <!-- END_UPDATE_TABLE -->
