@@ -13,12 +13,77 @@ The decision to replace the ASP.NET API was supported by the following goals:
 
 For detailed instructions on how to setup the Express API for development, please see the README file located in the `/express-api` directory.
 
-## Express
+## [Express](https://expressjs.com/)
+Express is a minimal and flexible Node.js web application framework that provides a robust set of features for building REST API servers.
 
-## TypeORM
+It handles requests with a combination of routes, handlers, and middleware to return appropriate responses.
 
-## Keycloak
+Here's an example of a combined route and handler to send `hello world`:
+``` js
+// respond with "hello world" when a GET request is made to the homepage
+app.get('/', (req, res) => {
+  res.send('hello world')
+})
+``` 
 
-## Swagger
+## [TypeORM](https://typeorm.io/)
 
-## Testing
+TypeORM is an object relational mapping (ORM) tool that helps facilitate the connection between the API service and a database. 
+
+It provides a unique way to specify entities in the database and gives developers a controlled and method of manipulating that data.
+
+A short example of a an entity in TypeORM looks like this:
+``` ts
+import { Entity, PrimaryGeneratedColumn, Column } from "typeorm"
+
+@Entity()
+export class User {
+    @PrimaryGeneratedColumn()
+    id: number
+
+    @Column()
+    firstName: string
+
+    @Column()
+    lastName: string
+
+    @Column()
+    isActive: boolean
+}
+```
+
+Accessing a user from that entity then looks like this:
+``` ts
+const user = await dataSource
+    .createQueryBuilder()
+    .select("user")
+    .from(User, "user")
+    .where("user.id = :id", { id: 1 })
+    .getOne()
+```
+
+## [Keycloak](https://www.keycloak.org/)
+
+Keycloak is a service that provides user authentication and role management. 
+
+Within the Government of British Columbia, it is consumed through the [Pathfinder SSO](https://digital.gov.bc.ca/bcgov-common-components/pathfinder-sso/) service. 
+
+Using this, users can be authenticated and authorized by using either their IDIR login credentials or their BCeID. 
+
+## [Swagger](https://swagger.io/)
+
+Swagger is an endpoint documentation solution that implements the OpenAPI Specification. 
+
+It allows developers to view and test application endpoints through their browser without the need for additional tools. 
+
+A link to the Swagger page for the Express API will be provided when available, but the Swagger page for the original ASP.NET API is available [here](https://pims.apps.silver.devops.gov.bc.ca/api-docs/index.html).
+
+## [Jest](https://jestjs.io/)
+
+Testing is primarily accomplished using the Jest test runner.
+
+Jest provides a large suite of testing functions that assist developers in unit and integration testing.
+
+For unit testing, sub-components can be mocked in order to test each parent component in isolation.
+
+For integration testing, Jest pairs well with [supertest](https://www.npmjs.com/package/supertest) to help automate the testing of endpoints.
