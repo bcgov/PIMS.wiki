@@ -22,7 +22,7 @@ Here's an example of a combined route and handler to send `hello world`:
 ``` js
 // respond with "hello world" when a GET request is made to the homepage
 app.get('/', (req, res) => {
-  res.send('hello world')
+  res.status(200).send('hello world')
 })
 ``` 
 
@@ -87,3 +87,15 @@ Jest provides a large suite of testing functions that assist developers in unit 
 For unit testing, sub-components can be mocked in order to test each parent component in isolation.
 
 For integration testing, Jest pairs well with [supertest](https://www.npmjs.com/package/supertest) to help automate the testing of endpoints.
+
+An example of a unit test for the Express route above might look like this:
+``` js
+describe('GET /', function() {
+  it('responds with hello world', function(done) {
+    const response = await request(app)
+      .get('/');
+    expect(response.status).toEqual(200);
+    expect(response.text).toEqual('hello world');
+  });
+});
+```
