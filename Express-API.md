@@ -88,7 +88,7 @@ For unit testing, sub-components can be mocked in order to test each parent comp
 
 For integration testing, Jest pairs well with [supertest](https://www.npmjs.com/package/supertest) to help automate the testing of endpoints.
 
-An example of a unit test for the Express route above might look like this:
+An example of an integration test for the Express route above might look like this:
 ``` js
 describe('GET /', function() {
   it('responds with hello world', function(done) {
