@@ -1,4 +1,4 @@
-### Migrating MSSQL Database between Namespaces
+### Migrating MSSQL Database between Namespaces by restoring from backup container
 
 **Step 1: Set Up the Target Database**
 1. Create the new database in the target namespace using the database deployment config.
