@@ -76,7 +76,12 @@ After generating the files, you may edit the randomly generated password (it's u
 ./scripts/gen-env-files.sh
 ```  
 
-You will need to obtain 3 variables from someone on the development team for the file `./backend/api/.env`.
+You will need to obtain 3 variables either 
+ - from someone on the development team,
+ - or from https://citz-imb.atlassian.net/l/cp/p86LrnB8
+   - if you don't have access to this confluence doc you can request permission from the IMB Full Stack Developer Chapter Lead.
+
+for the file `./backend/api/.env`.
 
 ``` ENV
 # Add these to ./backend/api/.env
