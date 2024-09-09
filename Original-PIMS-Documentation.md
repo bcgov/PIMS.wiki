@@ -4,7 +4,7 @@ For the purposes of clarity, this version of PIMS will be referred to as **Old P
 
 The modern version will be referred to as **New PIMS**.
 
-This page contains the relevant documentation needed to run this original build.
+This page contains the relevant documentation needed to understand the processes that maintained this original build. It also includes instructions on how to set up a local instance.
 
 # Agency Bulk Transfer Process
 
@@ -1215,3 +1215,47 @@ After you save the "pims-backup" deployment config, it will create a new "pims-b
 Note that any change to the "pims-backup" deployment config will remove the "pims-"backup" pod and will create a new pod.
 
 Now, every time a database backup "runs" it will post to the webhook in Rocketchat allowing it to create a post in the pims-db-backups channel whether the backup was successfully created or if there was an error.
+
+# Workflow Engine
+
+## Light Workflow Engine
+
+The Light Workflow Engine provides a simple way to manage the lifecycle of a project, while provide a degree of flexibility with customization and future changes.
+
+Additionally as the solution expands new workflows can be created and changes can be dynamically made to alter existing workflows.
+
+## Project Status
+
+At the heart of the workflows is a collection of status (or stages).
+These represent steps that can or must be performed before a project can continue to another status.
+Each status can be mapped to allow for transition to any other status, thus enabling a way to ensure consistent workflow.
+
+## Milestones
+
+A milestone represents a critical process in a workflow.
+A project status can be marked as a milestone.
+When a project status is identified as a milestone it enforces the requirement to only be updated through the workflow engine endpoint.
+Other minor status can be changed through normal CRUD operations.
+
+Milestones are commonly used to transition from one workflow into another.
+But this is not a requirement.
+
+Milestones can include additional business logic that has been coded into the workflow engine.
+
+## Project Tasks
+
+Tasks provide essentially a checklist of activities that need to be performed.
+
+Tasks are generally linked to a project status, but are not required to be.
+This provides a way to identify a checklist of activities for each status that should be performed before moving onto the next status.
+
+## Workflows
+
+Here are the currently supported workflows;
+
+- [Submit Surplus Property Project](Workflow-Submit-Disposal)
+- [Assess Surplus Property Project Request](Workflow-Assess-Disposal)
+- [Assess an ERP Exemption Request](Workflow-Assess-Exemption)
+- [Assess a Surplus Property Project Request with an approved Exemption](Workflow-Assess-Exemption-Disposal)
+- [Enhanced Referral Program](Workflow-ERP)
+- [Surplus Property List](Workflow-SPL)
