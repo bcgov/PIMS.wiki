@@ -1,16 +1,17 @@
-# PIMS React Application
+# React Application
 
-The frontend web application provides a UI that intefaces with the backend API.  This provides users a way to manage property inventory and dispose properties through any modern web-browser.
+The frontend web application provides a UI that interfaces with the backend API.  This provides users a way to manage property inventory and dispose properties through any modern web-browser.
 
-More information [here](https://github.com/bcgov/PIMS/tree/master/frontend).
+It is primarily written using [TypeScript](https://www.typescriptlang.org/), a language that builds upon JavaScript to add static type annotations.
+
+Code for this service is found [here](https://github.com/bcgov/PIMS/tree/master/react-app).
 
 ## React
+React is a free and open-source frontend JavaScript library for building user interfaces based on components by Facebook Inc.
 
-Originally, this project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Developers can create and combine components that are defined in a combination of JavaScript and the HTML-like JSX (and TSX with TypeScript).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+To learn more about React, check out [their website](https://react.dev/).
 
 ## Vite
 
@@ -18,4 +19,20 @@ The frontend application currently uses [Vite](https://vitejs.dev/) for both dev
 
 The result of the Vite build is served using [NGINX](https://www.nginx.com/). 
 
-See the [README file](https://github.com/bcgov/PIMS/blob/dev/frontend/README.md) in `/frontend` for more information.
+See the [README file](https://github.com/bcgov/PIMS/blob/dev/react-app/README.md) in `/react-app` for more information on how to run the application.
+
+## Leaflet & Supercluster
+One of the key features of PIMS is the spatial representation of properties within a map. 
+
+[Leaflet](https://leafletjs.com/) is used to render the map component. It has the ability to draw markers quickly and responsively for each property in the PIMS inventory.
+
+To group properties in close proximity, the [Supercluster](https://github.com/leighhalliday/use-supercluster/tree/master) library is used. It takes multiple geojson objects and combines them into a single map marker.
+
+## React Hook Form
+
+Many of the inventory features in PIMS require complex forms. To handle this requirement, [React Hook Form](https://www.react-hook-form.com/) was chosen as the library to build and manage these forms. It provides built-in validation controls and allows an architecture where each form can be separated in terms of scope yet similar in construction.
+
+## MUI
+
+## React Testing Library & Jest
+
