@@ -1,4 +1,3 @@
-# Subject Areas
 
 The following subjects are relevant to the PIMS solution. The ability to support PIMS will require a broad understanding of many subjects, but only senior level understanding on a few. The difficulty column expresses the level of effort, experience, and skill necessary to support PIMS in a generic way. While the list is attempting to be exhaustive, many subjects will not change or require any support for the foreseeable future (i.e. Dependency Injection or DI is only relevant when writing unit tests for the backend). Many subjects are related to multiple milestones (see Transition Roadmap), which indicates a certain level of knowledge and exposure to them before the milestone can be completed.
 
