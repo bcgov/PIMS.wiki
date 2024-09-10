@@ -74,6 +74,23 @@ You should see something similar to this in your terminal:
 
 In your browser, navigate to the Local address to view the app.
 
+### 6. Login and Modify Your User
+
+Normally, a new user submits and access request and an administrator will grant them a role and Active status. Without this, a user cannot see the application past the home page and access request pages. 
+
+Because there is no administrator for your local, you will have to edit your user entry manually.
+
+Submit your access request using the application, then query the user table for your entry.
+```sql
+SELECT * from "user";
+```
+Once you have identified your entry, copy the value from the `username` column and update your record like so:
+```sql
+UPDATE "user" 
+SET status = 'Active', role_id = '00000000-0000-0000-0000-000000000000' 
+WHERE username = '<username goes here>';
+```
+
 That's it! You're ready to begin development and contribute to PIMS.
 
 # Technology to Know
