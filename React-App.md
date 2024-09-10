@@ -42,7 +42,7 @@ Many of the inventory features in PIMS require complex forms. To handle this req
 
 ## File Structure
 
-The file structure of this service is broken down into the following structure:
+The file structure of this service is broken down as follows:
 
 ```
 /src
