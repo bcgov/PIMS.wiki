@@ -1,10 +1,15 @@
-# Frontend (React Typescript / TSX)
 
 ## ```Introduction```
 
-The PIMS frontend React application uses the [TSDoc](https://tsdoc.org/) commenting standard. 
+The IMB uses the [TSDoc](https://tsdoc.org/) commenting standard block comments and function documentation.
 
 For any questions, for insight into how TSDoc is structured, please refer to the [TSDoc](https://tsdoc.org/) documentation.
+
+For comments within functions or classes that add additional details, single-line comments are acceptable. For example:
+```ts
+// This comment describes why we're doing the following
+const example = result >> 3;
+```
 
 ## ```Components```
 
