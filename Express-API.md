@@ -76,7 +76,7 @@ Swagger is an endpoint documentation solution that implements the OpenAPI Specif
 
 It allows developers to view and test application endpoints through their browser without the need for additional tools. 
 
-A link to the Swagger page for the Express API is available [here](https://pims.gov.bc.ca/api/api-docs/).
+A link to the Swagger page for the Express API is available [here](https://pims.gov.bc.ca/api/api-docs/), but developers experimenting with the API should use the Swagger page hosted by their local clone of PIMS or the Swagger page provided by the DEV environment.
 
 ## [Jest](https://jestjs.io/)
 
