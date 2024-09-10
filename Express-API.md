@@ -76,7 +76,7 @@ Swagger is an endpoint documentation solution that implements the OpenAPI Specif
 
 It allows developers to view and test application endpoints through their browser without the need for additional tools. 
 
-A link to the Swagger page for the Express API will be provided when available, but the Swagger page for the original ASP.NET API is available [here](https://pims.apps.silver.devops.gov.bc.ca/api-docs/index.html).
+A link to the Swagger page for the Express API is available [here](https://pims.gov.bc.ca/api/api-docs/).
 
 ## [Jest](https://jestjs.io/)
 
