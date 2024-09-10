@@ -32,7 +32,10 @@ To group properties in close proximity, the [Supercluster](https://github.com/le
 
 Many of the inventory features in PIMS require complex forms. To handle this requirement, [React Hook Form](https://www.react-hook-form.com/) was chosen as the library to build and manage these forms. It provides built-in validation controls and allows an architecture where each form can be separated in terms of scope yet similar in construction.
 
-## MUI
+## Material UI
+
+[Material UI](https://mui.com/) (MUI) offers a suite of modern frontend components. These pre-styled components provide consistent logic, behaviour, and style. 
 
 ## React Testing Library & Jest
 
+[React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) is used for unit testing in the React App service. It's integration with Jest allows for testing consistency between the React App and Express API services. 
