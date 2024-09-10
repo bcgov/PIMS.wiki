@@ -1,0 +1,85 @@
+# Local Setup
+
+Prerequisites:
+- [NodeJS](https://nodejs.org/en) is installed. Version should match the version used in the Docker images
+  - [Node Version Manager](https://github.com/nvm-sh/nvm) is the recommended way of managing multiple Node versions.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) is installed.
+- [Visual Studio Code](https://code.visualstudio.com/) or another suitable IDE.
+
+### 1. Clone the Repository
+On your local machine, run this command in your terminal/console:
+`git clone https://github.com/bcgov/PIMS.git`
+
+### 2. ENV File
+Create a `.env` file in the root directory and populate it using the definitions in the [Express API README](https://github.com/bcgov/PIMS/blob/main/express-api/README.md). There is a `.env-template` file in the root directory that you can use as a starting point.
+
+Some values are specific to your local environment, but many will have to be obtained from external services, such as SSO Keycloak, CHES, LTSA, and BC Geocoder.
+
+The [Vault](https://vault.developer.gov.bc.ca/ui/vault/secrets?namespace=platform-services) instance for the DEV environment will have acceptable values for local development in most cases.
+
+Please reach out to another developer to help with this initial setup if needed.
+
+### 3. Start the Database
+
+PIMS uses PostgreSQL for local development. Ensure the ENV entries for PostgreSQL are populated first.
+
+Start the PostgreSQL container using `docker-compose up --build -d postgres`
+
+Check Docker Desktop or use the Docker CLI to ensure the container is running.
+
+### 4. Start the Express API
+
+Navigate to `/express-api` in your terminal.
+
+Run `npm i` to install the necessary dependencies.
+
+Run `npm run dev` to start the API service.
+
+At this point, the database migrations run. The initial migrations also contain the seed data that will allow you to use PIMS.
+
+The database will require a single Agency to be manually inserted. You can connect to your database with one of the following tools, although there are many more:
+- SQL Tools (VS Code Extension)
+- PostgreSQL (VS Code Extension)
+- Azure Data Studio
+
+Run this query against your database to insert a test agency:
+```sql
+INSERT INTO agency (
+    created_by_id,
+    name,
+    code,
+    send_email
+)
+VALUES (
+    '00000000-0000-0000-0000-000000000000',
+    'Test Agency',
+    'TAG',
+    FALSE
+);
+```
+A secondary option to this method of database seeding is to clear the database schema and restore from an existing backup of one of the live environments. In Microsoft Teams, there is a PIMS team. The Internal Team channel contains a `pims_dump` file that can be used for this purpose, although the channel will require an access request.
+
+This second option is more effort, but it will provide a much more complete set of data to experiment with in PIMS.
+
+### 5. Start the React App
+Navigate to `/react-app` in your terminal.
+
+Run `npm i` to install the necessary dependencies.
+
+Run `npm run dev` to start the frontend service.
+
+You should see something similar to this in your terminal:
+
+<img width="324" alt="image" src="https://github.com/user-attachments/assets/6c36d415-df8f-4dff-a13b-6cb5265da9a9">
+
+In your browser, navigate to the Local address to view the app.
+
+That's it! You're ready to begin development and contribute to PIMS.
+
+# Technology to Know
+
+There are a number of tools, technologies, and services used in PIMS. It's not necessary to be familiar with all of them to be involved, but we have compiled a list of them here to assist with developer onboarding.
+
+These terms are only related to the technology side of PIMS. For terms related to the business logic, see the [Glossary](https://github.com/bcgov/PIMS/wiki/Glossary) page.
+
+WIP
