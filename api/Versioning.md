@@ -1,31 +1,20 @@
-# PIMS API Versioning
+## Release Versioning
 
-Refer to the [Versioning](sions) documentation for more information.
+PIMS uses [semantic versioning](https://semver.org/) to identify versions of the entire application.
 
-How to configure csharp project versions [here](https://andrewlock.net/version-vs-versionsuffix-vs-packageversion-what-do-they-all-mean/).
+For example, in a version tagged v01.02.03:
+- 01 is the Major version
+- 02 is the Minor version
+- 03 is the Patch version
 
-## Configuration
+The severity of the changes in each release determines whether the release increments the major, minor, or patch version numbers.
 
-Each release of the backend projects will require their version information to be manually updated (until we can automate).
+## Image Versioning
 
-To do this edit their `csproj` files.
+When a PR is opened, workflows using GitHub Actions build the service images where changes occurred. 
 
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<Project Sdk="Microsoft.NET.Sdk.Web">
-  <PropertyGroup>
-    <TargetFramework>netcoreapp3.1</TargetFramework>
-    <UserSecretsId>0ef6255f-9ea0-49ec-8c65-c172304b4926</UserSecretsId>
-    <LangVersion>8.0</LangVersion>
-    <Version>0.1.0.1-alpha</Version>
-    <AssemblyVersion>0.1.0.1</AssemblyVersion>
-  </PropertyGroup>
-...
-</Project>
-```
+These images are tagged using the PR number with the format PIMS-1234.
 
-| Node                | Description                                                                                        |
-| ------------------- | -------------------------------------------------------------------------------------------------- |
-| **Version**         | The primary version identification used for the release.                                           |
-| **FileVersion**     | The version information found in the file properties. By default it will use the assembly version. |
-| **AssemblyVersion** | The primary version identification without the suffix.                                             |
+For example, if a PR with the number 2000 is opened and contains changes to the API, then the API image will be built with the tag PIMS-2000.
+
+These images can then be selectively deployed based on their tag. 
