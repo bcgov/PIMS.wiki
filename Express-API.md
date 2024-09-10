@@ -99,3 +99,54 @@ describe('GET /', function() {
   });
 });
 ```
+
+## File Structure
+The file structure for this service is as follows:
+```
+/src
+├── appDataSource.ts
+├── constants
+├── controllers
+│   ├── administrativeAreas
+│   ├── agencies
+│   ├── buildings
+│   ├── common
+│   ├── healthController.ts
+│   ├── index.ts
+│   ├── lookup
+│   ├── ltsa
+│   ├── notifications
+│   ├── parcels
+│   ├── projects
+│   ├── properties
+│   ├── reports
+│   ├── roles
+│   ├── tools
+│   └── users
+├── express.ts
+├── middleware
+├── notificationTemplates
+├── routes
+├── server.ts
+├── services
+│   ├── agencies
+│   ├── buildings
+│   ├── ches
+│   ├── geocoder
+│   ├── keycloak
+│   ├── ltsa
+│   ├── notifications
+│   ├── parcels
+│   ├── projects
+│   ├── properties
+│   ├── roles
+│   └── users
+├── swagger
+├── typeorm
+│   ├── Migrations
+│   │   └── Seeds
+│   ├── Transformers
+│   ├── entitiesIndex.ts
+│   └── utilities
+└── utilities
+```
