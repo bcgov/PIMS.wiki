@@ -1,9 +1,9 @@
 # Local Setup
 
 Prerequisites:
-- [NodeJS](https://nodejs.org/en) is installed. Version should match the version used in the Docker images
+- [NodeJS](https://nodejs.org/en) - Version should match the version used in the Docker images
   - [Node Version Manager](https://github.com/nvm-sh/nvm) is the recommended way of managing multiple Node versions.
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) is installed.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - [Visual Studio Code](https://code.visualstudio.com/) or another suitable IDE.
 
 ### 1. Clone the Repository
