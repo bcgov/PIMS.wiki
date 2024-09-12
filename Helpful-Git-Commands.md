@@ -1,5 +1,3 @@
-# Helpful Git Commands
-
 This section covers some advanced use cases with Git.
 
 :zap: These commands shouldn't be part of your daily development workflow, unless things are going badly with your repo.
