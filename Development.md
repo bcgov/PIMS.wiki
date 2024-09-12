@@ -141,4 +141,44 @@ There are a number of tools, technologies, and services used in PIMS. It's not n
 
 These terms are only related to the technology side of PIMS. For terms related to the business logic, see the [Glossary](https://github.com/bcgov/PIMS/wiki/Glossary) page.
 
-WIP
+## Tools
+- Docker
+- Git
+- GitHub
+- Visual Studio Code
+- SQL Tools (or similar tool)
+- OpenShift
+
+## Technologies
+- NodeJS
+- Node Version Manager
+- TypeScript
+- React
+- Vite
+- NGINX
+- React Hook Form
+- Leaflet
+- React Leaflet
+- Material UI
+- Keycloak & Common Hosted Single Sign-on
+- React Testing Library
+- Playwright
+- Jest
+- ExpressJS
+- TypeORM
+- PostgreSQL
+- Crunchy DB
+- Swagger
+- ESLint
+- Nunjucks
+- Winston
+- SheetJS
+- Zod
+
+## External Connections
+- Land Title Survey Assessment
+- BC Assessment
+- Snowplow
+- Common Hosted Email Service
+- BC Geocoder
+- BC Data Catalogue
