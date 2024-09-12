@@ -1,5 +1,26 @@
 
-The following subjects are relevant to the PIMS solution. The ability to support PIMS will require a broad understanding of many subjects, but only senior level understanding on a few. The difficulty column expresses the level of effort, experience, and skill necessary to support PIMS in a generic way. While the list is attempting to be exhaustive, many subjects will not change or require any support for the foreseeable future (i.e. Dependency Injection or DI is only relevant when writing unit tests for the backend). Many subjects are related to multiple milestones (see Transition Roadmap), which indicates a certain level of knowledge and exposure to them before the milestone can be completed.
+The following subjects are relevant to the PIMS business operations. 
+
+For terms related to development or technologies used in the application, see the [Development]() page.
+
+| Term                                 | Description                                                                                                                                                                                                                                                                |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Inventory                            | Any parcel (land) or building recorded in PIMS. These are often referred to as properties.                                                                                                                                                                                 |
+| Project                              | A submitting of properties for sale or transfer, often referred to as a disposal.                                                                                                                                                                                          |
+| Dispose                              | To relinquish a property through external sale or internal transfer. Disposal Projects handle this process.                                                                                                                                                                |
+| Surplus Property Program (SPP)       | The process through which properties are tracked during their disposal.                                                                                                                                                                                                    |
+| Enhanced Referral Process (ERP)      | The portion of the SPP where properties are available for internal transfer.                                                                                                                                                                                               |
+| Surplus Properties List              | The portion of the SPP where properties that are being externally sold are listed.                                                                                                                                                                                         |
+| User                                 | An individual who uses PIMS. Could have a role of General User, Administrator, or Auditor.                                                                                                                                                                                 |
+| Agency                               | An organization that owns properties listed in PIMS. For example, `BC Housing`. Users will belong to one of these agencies. Some agencies are parent agencies that contain multiple child agencies. For example, `Citizens' Services` contains `Real Property Division`.   |
+| Administrative Area                  | Each of these corresponds to a location within BC. Usually these are municipalities, such as `Victoria`.                                                                                                                                                                   |
+| Notifications                        | PIMS sends out multiple notifications, many of which are during the Disposal Project process. These notifications are in the form of emails, sent using the [Common Hosted Email Service](https://digital.gov.bc.ca/bcgov-common-components/common-hosted-email-service/). |
+| Parcel Identifier (PID)              | A unique identifier for each parcel within BC. This ID is generally a series of nine digits formatted as `###-###-###`                                                                                                                                                     |
+| Property Identification Number (PIN) | Another parcel identifier used by the Federal Government. Primarily used on parcels where the Federal Government has had ownership.                                                                                                                                        |
+
+
+
+# Old Glossary Below
 
 ## Business
 
