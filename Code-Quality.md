@@ -1,7 +1,7 @@
 # Code Quality
 
 All effort has been made to ensure the code and architecture of the PIMS solution is of the highest quality.
-All Stories with testable features require unit-tests to be created and auto-run in all builds of the DevOps pipeline.
+Stories with testable features require unit tests to be created, and they are automatically run during all Pull Requests.
 Best practices and standards are followed and enforced through continual peer-review and code-review.
 
 ## Tools
