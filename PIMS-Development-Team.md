@@ -9,17 +9,20 @@ With much gratitude and appreciation I would like to acknowledge the people who 
 
 ## From the B.C. Government:
 
-* Lindsay Hopper - Product Owner
+* Todd Evans - Product Owner
 * Meghan Peebles - Senior Scrum Master
+* Josh Nelson - Senior Program Manager
+* Steven Robinson - Project Coordinator
 * Lawrence Lau - Full Stack Developer 
 * Sharala Perumal - Full Stack Developer
 * Taylor Friesen - Full Stack Developer
 * Dylan Barkowsky - Full Stack Developer
 * Manish Sihag - DevOps Specialist
-* Aiden In - Senior User Experience Designer
 
 
 ### Past contributing team members:
+* Lindsay Hopper - Product Owner
+* Aiden In - Senior User Experience Designer
 * Stuart Rolland - Scrum Master 
 * Zach Bourque - Full Stack Developer
 * [Brady Mitchell - Full Stack Developer](https://github.com/BradyMitch)
@@ -30,9 +33,8 @@ With much gratitude and appreciation I would like to acknowledge the people who 
 
 ## From [Quartech](https://www.quartech.com/):
 
-* Graham Stewart - Full Stack Developer
-
 ### Past contributing team members:
+* Graham Stewart - Full Stack Developer
 * [Jeremy Foster - Technical Architect, Scrum Master](https://www.linkedin.com/in/jeremy-foster-276074196/)
 * Devin Smith - Full Stack Developer 
 * [Jonny Toombs](https://www.linkedin.com/in/jonny-toombs-a90288192/)
