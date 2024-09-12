@@ -2,7 +2,7 @@
 
 PIMS requires the ability to send email notifications to users and agencies based on specific internal events. The most common type of notification is to agencies to inform them of properties that are approved for the Enhanced Referral Program (ERP).
 
-To support email notifications, PIMS maintains a list of notification templates in the database that correspond to the various kinds of emails needed. The majority of notifications are stored the database, but some notifications that are unlikely to require edits by Administrators are simply stored in code as Nunjucks templates. Backups of the database notifications are also stored as Nunjucks templates. 
+To support email notifications, PIMS maintains a list of notification templates in the database that correspond to the various kinds of emails needed. The majority of notifications are stored the database, but some notifications that are unlikely to require edits by Administrators are simply stored in code as [Nunjucks](https://mozilla.github.io/nunjucks/) templates. Backups of the database notifications are also stored as Nunjucks templates. 
 
 These notifications are sent based on specific events during the Disposal Project process. 
 For example, when a user submits a new Disposal project, a `New Disposal Project Submitted` notification is constructed using the appropriate template and the relevant project information.
