@@ -145,40 +145,40 @@ These terms are only related to the technology side of PIMS. For terms related t
 - Docker
 - Git
 - GitHub
-- Visual Studio Code
-- SQL Tools (or similar tool)
 - OpenShift
+- SQL Tools (or similar tool)
+- Visual Studio Code
 
 ## Technologies
-- NodeJS
-- Node Version Manager
-- TypeScript
-- React
-- Vite
-- NGINX
-- React Hook Form
-- Leaflet
-- React Leaflet
-- Material UI
-- Keycloak & Common Hosted Single Sign-on
-- React Testing Library
-- Playwright
-- Jest
-- ExpressJS
-- TypeORM
-- PostgreSQL
 - Crunchy DB
-- Swagger
 - ESLint
+- ExpressJS
+- Jest
+- Keycloak & Common Hosted Single Sign-on
+- Leaflet
+- Material UI
+- NGINX
+- Node Version Manager
+- NodeJS
 - Nunjucks
-- Winston
+- Playwright
+- PostgreSQL
+- React
+- React Hook Form
+- React Leaflet
+- React Testing Library
 - SheetJS
+- Swagger
+- TypeORM
+- TypeScript
+- Vite
+- Winston
 - Zod
 
 ## External Connections
-- Land Title Survey Assessment
 - BC Assessment
-- Snowplow
-- Common Hosted Email Service
-- BC Geocoder
 - BC Data Catalogue
+- BC Geocoder
+- Common Hosted Email Service
+- Land Title Survey Assessment
+- Snowplow
