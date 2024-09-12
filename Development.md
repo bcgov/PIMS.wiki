@@ -93,6 +93,32 @@ WHERE username = '<username goes here>';
 
 That's it! You're ready to begin development and contribute to PIMS.
 
+# Submitting Changes
+Make all changes in a separate branch on your local. Developers are restricted from committing or merging into the `main` branch without a Pull Request (PR). 
+
+PR titles should follow the format of `PIMS-#### My PR Title`, where the title is something summarizing the ticket or changes.
+
+New PRs should include this information:
+- the ticket number and a link to that ticket
+- the changes made at a high level
+- testing instructions for other developers
+- any known issues related to these changes
+- confirmation via the checkbox that you have met the requirements listed in the PR template
+
+When ready, publish your branch and open a PR in the Draft status. 
+
+![image](https://github.com/user-attachments/assets/a5531072-0ccb-4da4-9a22-a53bbc0a9c41)
+
+At this point, GitHub Actions will run the necessary workflows that will look for linting issues, check test coverage, and build temporary images with your changes. 
+
+If all the actions pass successfully, release your PR for review.
+
+![image](https://github.com/user-attachments/assets/285bf45f-4560-4dd5-9354-4473f5cec020)
+
+Developers listed in the CODEOWNERS file (`.github/CODEOWNERS`) will be added as reviewers automatically. At least one reviewer is needed to approve the PR before it can be merged.
+
+Once the review is complete, the PR is free to be merged.
+
 # Technology to Know
 
 There are a number of tools, technologies, and services used in PIMS. It's not necessary to be familiar with all of them to be involved, but we have compiled a list of them here to assist with developer onboarding.
