@@ -1,164 +1,4 @@
-# GitHub Developer Workflow
-
-This document describes how to work with the GitHub repository. For full set up instructions, see [Development](https://github.com/bcgov/PIMS/wiki/Development)
-
-## 1 Fork in the cloud
-
-1. Visit [https://github.com/bcgov/PIMS](https://github.com/bcgov/PIMS)
-2. Click `Fork` button (top right) to establish a cloud-based fork.
-
-## 2 Clone fork to local workstation
-
-Create your clone:
-
-```sh
-git clone https://github.com/[username]/PIMS.git
-
-cd PIMS
-
-git remote add bcgov https://github.com/bcgov/PIMS.git
-
-# Never push to upstream master!
-git remote set-url --push bcgov no_push
-
-# Confirm that your remotes make sense:
-git remote -v
-
-# output should be something like:
-my-fork  https://github.com/[username]/PIMS.git (fetch)
-my-fork  https://github.com/[username]/PIMS.git (push)
-bcgov        https://github.com/bcgov/PIMS.git (fetch)
-bcgov        no_push (push)
-```
-
-:zap: This will prevent accidentally pushing to the main repository.
-
-## 3 Branch your code
-
-First, get your local branches up to date:
-
-```sh
-git fetch bcgov
-git checkout dev
-git rebase bcgov/dev
-```
-
-Branch from it:
-
-```sh
-git checkout -b myfeature
-```
-
-Then edit code on the `myfeature` branch.
-
-## 4 Keep your branch in sync
-
-While you are working on the changes in your branch, ensure that you stay up to date
-with the main repository. This will reduce merge problems.
-
-```sh
-# While on your myfeature branch
-git fetch bcgov
-git rebase bcgov/dev
-```
-
-Please don't use **`git pull`** instead of the above **`fetch`** / **`rebase`**. `git pull` does a merge,
-which leaves merge commits. These make the commit history messy and violate the principle that commits
-ought to be individually understandable and useful (see below).
-
-## 5 Commit
-
-### Using the command line
-
-Commit your changes.
-
-```sh
-git commit
-```
-
-Likely you go back and edit/build/test some more then `git commit`
-in a few cycles.
-
-### Using VS Code
-
-In VS Code left hand navigation, click the Source Control logo to bring up the view.
-
-You will need to "stage" your changes before committing. To stage files that are added or edited, either right-click the file and select _Stage Changes_ or click the _+_ symbol to the right of the filename.
-
-When ready to commit, enter a message in the text box at the top of the Source Control view. `CTRL + Enter` will commit the staged changes.
-
-## 6 Push
-
-When ready to review (or just to establish an offsite backup of your work),
-push your branch to your fork on `github.com`:
-
-### Push - Using the command line
-
-```sh
-git push my-fork myfeature
-```
-
-### Push - Using VS Code
-
-* In VS Code open the Source Control view.
-* Click the three-dot menu (`...`)
-* Click `Push to...` and select _my-fork_.
-
-## 7 Squash your commits before a pull request
-
-Upon merge (by either you or your reviewer), all commits left on the review
-branch should represent meaningful milestones or units of work. Use commits to
-add clarity to the development and review process.
-
-Before submitting a PR, squash any _fix review feedback_, _typo_, _merged_, and
-_rebased_ sorts of commits.
-
-In particular, if you happened to have used `git merge` and have merge
-commits, please squash those away: they do not meet the above test.
-
-A nifty way to manage the commits in your PR is to do an [interactive
-rebase](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History),
-which will let you tell git what to do with every commit:
-
-```sh
-git fetch bcgov
-git rebase -i bcgov/master
-```
-
-For mass automated fixups (e.g. automated doc formatting), use one or more
-commits for the changes to tooling and a final commit to apply the fixup en
-masse. This makes reviews easier.
-
-## 8 Create a pull request
-
-1. Visit your fork at `https://github.com/[username]/PIMS`
-1. Click the `Compare & Pull Request` button next to your `myfeature` branch.
-1. Carefully review all of your changes to ensure that you have not committed anything by accident.
-
-## 9 Get a code review
-
-Once your pull request has been opened, assign it to one or more reviewers. Those reviewers will do a thorough code review, looking for
-correctness, bugs, opportunities for improvement, documentation and comments,
-and style.
-
-Commit changes made in response to review comments to the same branch on your
-fork.
-
-Very small PRs are easy to review.  Very large PRs are very difficult to review.
-
-## 10 Keep your fork up-to-date
-
-After your pull request has been merged, you will want to bring those changes into your fork.
-
-```sh
-# Ensure you are in the dev branch
-git checkout dev
-git fetch bcgov
-git rebase bcgov/dev
-git push
-```
-
-# Advanced Git Commands
+# Helpful Git Commands
 
 This section covers some advanced use cases with Git.
 
@@ -217,8 +57,8 @@ In case you wish to revert a commit, use the following instructions.
   git checkout -b myrevert
 
   # sync the branch with upstream
-  git fetch bcgov
-  git rebase bcgov/master
+  git fetch origin
+  git rebase origin/main
   ```
 
 * If the commit you wish to revert is a:
@@ -239,7 +79,7 @@ In case you wish to revert a commit, use the following instructions.
 * This will create a new commit reverting the changes. Push this new commit to your remote.
 
 ```sh
-git push my-fork myrevert
+git push origin myrevert
 ```
 
 * [Create a Pull Request](#8-create-a-pull-request) using this branch.
@@ -247,3 +87,5 @@ git push my-fork myrevert
 ### Attribution
 
 This page heavily borrowed from the [kubernetes.io](https://github.com/kubernetes/community/blob/master/contributors/guide/github-workflow.md) project.
+
+Another useful site for git-based mistakes: [DangItGit](https://dangitgit.com/en)
