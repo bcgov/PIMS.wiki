@@ -1,7 +1,7 @@
 
 The following subjects are relevant to the PIMS business operations. 
 
-For terms related to development or technologies used in the application, see the [Development]() page.
+For terms related to development or technologies used in the application, see the [Development](https://github.com/bcgov/PIMS/wiki/Development) page.
 
 | Term                                 | Description                                                                                                                                                                                                                                                                |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
