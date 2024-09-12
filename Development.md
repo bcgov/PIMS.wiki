@@ -57,7 +57,23 @@ VALUES (
     FALSE
 );
 ```
-A secondary option to this method of database seeding is to clear the database schema and restore from an existing backup of one of the live environments. In Microsoft Teams, there is a PIMS team. The Internal Team channel contains a `pims_dump` file that can be used for this purpose, although the channel will require an access request.
+### OR Load Data from Dump File
+
+A secondary option to this method of database seeding is to clear the database schema and restore from an existing backup of one of the live environments. In Microsoft Teams, there is a PIMS team. The Internal Team channel contains a `postgres_dump` file that can be used for this purpose, although the channel will require an access request.
+
+To do this, copy the `postgres_dump` file into your `/database/postgres/data/db` directory.
+
+Ensure the `public` schema has been cleared by running:
+```sql
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+```
+
+Then run this command from within the `postgres` container:
+`psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < postgres_dump`
+
+This assumes your container's database is called `postgres` and has a `postgres` user.
+The database should now be populated with production-similar data.
 
 This second option is more effort, but it will provide a much more complete set of data to experiment with in PIMS.
 
