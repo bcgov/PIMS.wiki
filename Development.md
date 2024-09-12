@@ -142,43 +142,44 @@ There are a number of tools, technologies, and services used in PIMS. It's not n
 These terms are only related to the technology side of PIMS. For terms related to the business logic, see the [Glossary](https://github.com/bcgov/PIMS/wiki/Glossary) page.
 
 ## Tools
-- Docker
-- Git
-- GitHub
-- OpenShift
-- SQL Tools (or similar tool)
-- Visual Studio Code
+- [Docker](https://www.docker.com/)
+- [Git](https://git-scm.com/)
+- [GitHub](https://github.com/)
+- [GitHub Actions](https://github.com/features/actions)
+- [OpenShift](https://console.apps.silver.devops.gov.bc.ca/)
+- [SQL Tools](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools) (or similar tool)
+- [Visual Studio Code](https://code.visualstudio.com/)
 
 ## Technologies
-- Crunchy DB
-- ESLint
-- ExpressJS
-- Jest
-- Keycloak & Common Hosted Single Sign-on
-- Leaflet
-- Material UI
-- NGINX
-- Node Version Manager
-- NodeJS
-- Nunjucks
-- Playwright
-- PostgreSQL
-- React
-- React Hook Form
-- React Leaflet
-- React Testing Library
-- SheetJS
-- Swagger
-- TypeORM
-- TypeScript
-- Vite
-- Winston
-- Zod
+- [Crunchy DB](https://www.crunchydata.com/)
+- [ESLint](https://eslint.org/)
+- [ExpressJS](https://expressjs.com/)
+- [Jest](https://jestjs.io/)
+- [Keycloak](https://www.keycloak.org/) & [Common Hosted Single Sign-on](https://bcgov.github.io/sso-requests)
+- [Leaflet](https://leafletjs.com/)
+- [Material UI](https://mui.com/)
+- [NGINX](https://nginx.org/en/)
+- [Node Version Manager](https://github.com/nvm-sh/nvm)
+- [NodeJS](https://nodejs.org/en)
+- [Nunjucks](https://mozilla.github.io/nunjucks/)
+- [Playwright](https://playwright.dev/)
+- [PostgreSQL](https://www.postgresql.org/)
+- [React](https://react.dev/)
+- [React Hook Form](https://react-hook-form.com/)
+- [React Leaflet](https://react-leaflet.js.org/)
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+- [SheetJS](https://sheetjs.com/)
+- [Swagger](https://swagger.io/)
+- [TypeORM](https://typeorm.io/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+- [Winston](https://github.com/winstonjs/winston)
+- [Zod](https://zod.dev/)
 
 ## External Connections
-- BC Assessment
-- BC Data Catalogue
-- BC Geocoder
-- Common Hosted Email Service
-- Land Title Survey Assessment
-- Snowplow
+- [BC Assessment](https://www.bcassessment.ca/)
+- [BC Data Catalogue](https://catalogue.data.gov.bc.ca/)
+- [BC Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)
+- [Common Hosted Email Service](https://digital.gov.bc.ca/bcgov-common-components/common-hosted-email-service/)
+- [Land Title Survey Assessment](https://ltsa.ca/)
+- [Snowplow](https://docs.snowplow.io/docs)
