@@ -78,7 +78,7 @@ The database should now be populated with production-similar data.
 This second option is more effort, but it will provide a much more complete set of data to experiment with in PIMS.
 
 ### 5. Start the React App
-Navigate to `/react-app` in your terminal.
+Navigate to `/react-app` in a new terminal.
 
 Run `npm i` to install the necessary dependencies.
 
