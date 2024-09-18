@@ -37,6 +37,10 @@ Run `npm run dev` to start the API service.
 
 At this point, the database migrations run. The initial migrations also contain the seed data that will allow you to use PIMS.
 
+#### Populating the Database
+
+Option 1:
+
 The database will require a single Agency to be manually inserted. You can connect to your database with one of the following tools, although there are many more:
 - SQL Tools (VS Code Extension)
 - PostgreSQL (VS Code Extension)
@@ -57,7 +61,8 @@ VALUES (
     FALSE
 );
 ```
-### OR Load Data from Dump File
+
+Option 2:
 
 A secondary option to this method of database seeding is to clear the database schema and restore from an existing backup of one of the live environments. In Microsoft Teams, there is a PIMS team. The Internal Team channel contains a `postgres_dump` file that can be used for this purpose, although the channel will require an access request.
 
@@ -69,8 +74,15 @@ DROP SCHEMA public CASCADE;
 CREATE SCHEMA public;
 ```
 
+You will likely have to rebuild the database continer at this step so that the volume mounts correctly. See step 3 above on how to run the database container.
+
 Then run this command from within the `postgres` container:
-`psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < postgres_dump`
+
+`psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < <path_to_file>postgres_dump`
+
+eg. if your postgres_dump file is in the container under data/db you will run the following:
+
+ `psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < ./data/db/postgres_dump`
 
 This assumes your container's database is called `postgres` and has a `postgres` user.
 The database should now be populated with production-similar data.
