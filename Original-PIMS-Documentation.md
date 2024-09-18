@@ -1,5 +1,9 @@
 In August 2024, the original build of PIMS, which used React, .NET, and MS SQL Server, was replaced.
 
+To view the code at the time before its removal, visit the commit `3afc60ae182414a40201fcd8632a9ed83e3df368`.
+
+e.g. `git checkout 3afc60ae182414a40201fcd8632a9ed83e3df368`
+
 For the purposes of clarity, this version of PIMS will be referred to as **Old PIMS**.
 
 The modern version will be referred to as **New PIMS**.
