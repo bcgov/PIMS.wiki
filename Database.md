@@ -29,5 +29,7 @@ This diagram was created using [dbdiagram.io](https://dbdiagram.io/home)
 
 For the purpose of simplifying the diagram, the relations for `created_by_id`, `updated_by_id`, and `deleted_by_id` were removed. Please note that they all refer back to the `user.id` value.
 
+Click the image below for a larger version.
+
 [![image](https://github.com/user-attachments/assets/69f2c6f0-d667-459c-a477-5e068e1a4482)](https://github.com/user-attachments/assets/69f2c6f0-d667-459c-a477-5e068e1a4482)
  
