@@ -25,7 +25,7 @@ These manual commands are also available when in the `/express-api` folder:
 - `npm run migration create <name>` -> Generates a blank migration file. The argument `name` is optional but recommended. The name `migration` will be used if omitted.
 
 # Database Diagram
-This diagram was created using [dbdiagram.io]()
+This diagram was created using [dbdiagram.io](https://dbdiagram.io/home)
 
 For the purpose of simplifying the diagram, the relations for `created_by_id`, `updated_by_id`, and `deleted_by_id` were removed. Please note that they all refer back to the `user.id` value.
 
