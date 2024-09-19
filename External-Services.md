@@ -1,4 +1,4 @@
-## BC Geocoder
+## [BC Geocoder](https://www2.gov.bc.ca/gov/content/data/geographic-data-services/location-services/geocoder)
 ### Why
 BC Geocoder provides address and location data on properties in BC. By supplying a portion of an address, the geocoder will offer ranked, matching address information. In PIMS, this is used to help users find correct addresses for their properties and centre the location of those properties in the correct location.
 
@@ -27,10 +27,56 @@ Here is an example response:
 
 ## BC Assessment
 
-## Common Hosted Email Service (CHES)
+## [Common Hosted Email Service](https://bcgov.github.io/common-service-showcase/services/ches.html) (CHES)
+### Why
+PIMS has the requirement to send email [notifications](https://github.com/bcgov/PIMS/wiki/Notifications) during the property disposal project and for certain tasks regarding user access. To accomplish this PIMS uses the government-hosted CHES.
 
+Emails are queued within CHES, and their status is updated accordingly. When users access projects, the notification status within PIMS is synchronized to match.
 
-## Land Title and Survey Authority (LTSA)
+### How
+CHES requires an account setup in order to access their API. 
+
+Once access is granted, the username and password must be sent to their authentication URL to obtain a token.
+
+```ts
+const creds = btoa(`${username}:${password}`);
+  const headers = {
+    Authorization: `Basic ${creds}`,
+    'Content-Type': 'application/x-www-form-urlencoded',
+  };
+  const content = new URLSearchParams({
+    grant_type: 'client_credentials',
+  });
+  const result = await fetch(urls.CHES.AUTH, {
+    headers: headers,
+    body: content.toString(),
+    method: 'POST',
+  });
+```
+
+Use this token in additional requests to their API. 
+
+```ts
+const headers = {
+    Authorization: `Bearer ${_token.access_token}`,
+    'Content-Type': 'application/json',
+  };
+
+  const response = await fetch(url, {
+    headers: headers,
+    method: method,
+    body: data ? JSON.stringify(data) : undefined,
+  });
+```
+
+Possible CHES statuses are:
+- Accepted
+- Pending
+- Cancelled
+- Failed
+- Completed
+
+## [Land Title and Survey Authority](https://ltsa.ca/) (LTSA)
 
 ### Why
 By supplying the LTSA API with a PID, we can receive detailed information about selected parcels, such as ownership, sale price, and historical charges on the land.
