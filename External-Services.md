@@ -25,7 +25,7 @@ Here is an example response:
 }
 ```
 
-## BC Data Catalogue
+## [BC Data Catalogue](https://catalogue.data.gov.bc.ca/)
 ### Why
 PIMS often requires details related to mapping layers or property assessment information that must come from outside sources. BC Data Catalogue has many open datasets available for query. These values primarily appear on the map page and can be toggled on or off from the layers menu on the right. 
 
