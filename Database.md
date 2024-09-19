@@ -1,8 +1,10 @@
 # [Crunchy Data](https://www.crunchydata.com/)
 
-Crunchy was chosen as an improvement over the default PostgreSQL option in OpenShift. It facilitates database backups, horizontal scaling, and traffic balancing.
+Crunchy was chosen as an improvement over the default PostgreSQL option in OpenShift. It facilitates database backups, horizontal scaling, and traffic balancing. This adds to the overall resiliency of the application.
 
 It also offers built-in PostGIS options for spatial query needs.
+
+See [what Red Hat has to say](https://www.redhat.com/en/resources/crunchy-data-postgresql-overview) about Crunchy Data.
 
 # [PostgreSQL](https://www.postgresql.org/)
 
