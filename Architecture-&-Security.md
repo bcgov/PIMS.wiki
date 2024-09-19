@@ -1,6 +1,6 @@
 # Architecture
 ## Architecture Diagram
-[![image](https://github.com/user-attachments/assets/79446e1a-7e21-498f-8977-6d8df71371d7)](https://github.com/user-attachments/assets/79446e1a-7e21-498f-8977-6d8df71371d7))
+[![image](https://github.com/user-attachments/assets/79446e1a-7e21-498f-8977-6d8df71371d7)](https://github.com/user-attachments/assets/79446e1a-7e21-498f-8977-6d8df71371d7)
 
 
 # Security
