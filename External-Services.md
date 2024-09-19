@@ -25,7 +25,25 @@ Here is an example response:
 }
 ```
 
-## BC Assessment
+## BC Data Catalogue
+### Why
+PIMS often requires details related to mapping layers or property assessment information that must come from outside sources. BC Data Catalogue has many open datasets available for query. These values primarily appear on the map page and can be toggled on or off from the layers menu on the right. 
+
+Data from BC Assessment is only available to Administrators who have signed an agreement with BC Assessment directly. 
+
+### How
+To add a new layer to the map, add an entry to the MapLayers.tsx file. Here is an example:
+```ts
+{
+  name: 'Current Census Economic Regions',
+  url: 'https://openmaps.gov.bc.ca/geo/pub/WHSE_HUMAN_CULTURAL_ECONOMIC.CEN_ECONOMIC_REGIONS_SVW/ows?',
+  layers: 'pub:WHSE_HUMAN_CULTURAL_ECONOMIC.CEN_ECONOMIC_REGIONS_SVW',
+}
+```
+
+BC Assessment is called directly. It is required that credentials be included in the request. These credentials are set when logging in via Keycloak. They will not set for developers on their local machines, making this feature difficult to test outside of a live environment.
+
+See the `useBCAssessmentApi.ts` file in `/react-app` for the usage example.
 
 ## [Common Hosted Email Service](https://bcgov.github.io/common-service-showcase/services/ches.html) (CHES)
 ### Why
