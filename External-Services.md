@@ -1,13 +1,11 @@
-## Land Title and Survey Authority
 
-Using this API we can get land title information based on a parcel's PID.
+## Land Title and Survey Authority (LTSA)
 
-```JSON
-"Last Editied By": "Brady Mitchell"
-"Date": "June 13th, 2023"
-```
+### Why
+By supplying the LTSA API with a PID, we can receive detailed information about selected parcels, such as ownership, sale price, and historical charges on the land.
 
-<br />
+### How
+LTSA uses an OAuth2 authentication system, with different server for Test and Production. 
 
 ### 1) [Authorization](https://app.swaggerhub.com/apis/LandSure/Integrator_Authentication/2.2.0#/Authorization/post_login_integrator)
 
@@ -27,9 +25,6 @@ Production Server: https://apps.ltsa.ca/iam/api/auth
   "myLtsaUserPassword": "*****"
 } 
 ```
-**Body Values in TEST:**  
-`integratorUsername` = `PIMSTEST`  
-`myLtsaUserName` = `PIMSUAT`  
 
 <br />
 
@@ -84,6 +79,3 @@ X-Authorization=Bearer ${access_token}
   }
 } 
 ```
-**Body Values:**  
-`titleNumber` = Found in the response of the titleSummaries request.  
-`landTitleDistrictCode` = Found in the response of the titleSummaries request.    
