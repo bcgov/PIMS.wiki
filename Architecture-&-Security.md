@@ -8,7 +8,7 @@ PIMS is architected and built to adhere to OCIO Information Security Standards.
 
 ### Authentication
 
-Authentication is performed by SiteMinder (`IDIR`, `BCeID`, `BC Services Card`) via integration with an instance of Keycloak SSO, hosted by Platform Services.
+Authentication options (`IDIR`, `BCeID`, `BC Services Card`) are offered via integration with an instance of Keycloak SSO, hosted by Platform Services.
 All users must either have an active `IDIR` or `BCeID` account or use their BC Services Card to log in to PIMS.
 These users must then be assigned a role and be marked as Active by an Administrator in order to access data within PIMS.
 
