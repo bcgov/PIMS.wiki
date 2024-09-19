@@ -1,3 +1,7 @@
+# Architecture
+## Architecture Diagram
+WIP
+
 # Security
 
 PIMS is architected and built to adhere to OCIO Information Security Standards.
