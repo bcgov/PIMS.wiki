@@ -2,74 +2,35 @@
 
 PIMS is architected and built to adhere to OCIO Information Security Standards.
 
-## Summary or Architecture
-
-This is a highlevel summary of the architecture simply for the purpose of addressing security.
-In-depth documentation on the various components and technology is found here [Git](README).
-
 ### Authentication
 
-Authentication is performed by SiteMinder (`IDIR`, `BCeID`) via integration with an instance of Keycloak hosted by the Exchange Lab within OpenShift.
-All users must have an active account within `IDIR` or `BCeID` to gain access to PIMS.
-All private keys are maintained in OpenShift with Secrets (see **Hosting**).
+Authentication is performed by SiteMinder (`IDIR`, `BCeID`, `BC Services Card`) via integration with an instance of Keycloak SSO, hosted by Platform Services.
+All users must either have an active `IDIR` or `BCeID` account or use their BC Services Card to log in to PIMS.
+These users must then be assigned a role and be marked as Active by an Administrator in order to access data within PIMS.
+Configuration values, including private keys, are primarily secured using Vault, with some OpenShift-related values stored directly as OpenShift secrets.
 
 #### Technology
 
-- Oauth2.0
+- OAuth2.0
 - Open ID Connect (OIDC)
 - HTTPS
 - SSL
 
 ### Authorization
 
-PIMS uses a Claims based Identity architecture to ensure only appropriate access is provided to data.
-Claims are grouped into Roles, which provide a simple way to assign what a User can perform within PIMS.
+PIMS uses a role-based permissions architecture to ensure appropriate access is provided to data.
+These roles are contained only within the application's database. Keycloak's role management is no longer used.
 
 #### Roles
 
-Roles provide a way to group users with specific authorization claims.
-This allows the users assigned to the Roles to perform actions within PIMS.
-Each Role is composed of one or more Claims.
+Roles determine the level of access for each user. A user may currently only have one role.
+Users are assigned roles through the PIMS UI. Only users with the Administrator role may assign roles to other users.
 
-| Role | Description | Claims |
-| - | - | - |
-| System Administrator | Manage all users within PIMS. Add Agencies and Sub Agencies to PIMS. | system-administrator |
-| Agency Administrator | Manage only users within an agency (and sub-agencies). DO NOT USE THIS ROLE IT HAS NOT BEEN FULLY TESTED | agency-administrator, project-delete  |
-| Real Estate Manager - Submit/Edit Properties | The ability to submit/edit properties that belong to the agency they belong to. If the user belongs to a parent agency such as Education then this role also enables the user to submit/edit properties on behalf of a sub agency, such as a school district.  | property-edit, property-view, property-delete, property-add, sensitive-view |
-|Real Estate Manager - Create and Submit Projects | The ability to create and submit Disposal Projects for the agency that they belong to. If the user belongs to a parent agency such as Education then this role also enables the user to create and submit Disposal Projects on behalf of a sub agency, such as a school district.  | dispose-request, project-add, project-delete, project-edit, project-view |
-| Real Estate Analyst | The ability to add and update properties in for the agency they belong to. As well as the ability to create a Disposal Project for the agency they belong to. Real Estate Analyst cannot submit a Disposal Project only the Real Estate Manager can submit a Disposal Project.  | project-add, project-delete, project-edit, project-view, property-edit, property-view, property-delete, property-add, sensitive-view|
-| SRES | The ability to add/edit/delete properties for any agency in PIMS. The ability to create, approve, cancel, deny Disposal Projects in PIMS. | admin-projects, admin-properties, dispose-approve, project-delete, property-delete |
-| SRES Financial Manager | Access to SPL Report section, create final reports, delete reports. | reports-view, reports-spl |
-| SRES Financial Reporter | Access to SPL Report section | reports-view, reports-spl |
-
-
-#### Claims
-
-Claims are managed by Keycloak and implemented within PIMS.
-This means that only specific claims have privileges within PIMS.
-Claims are applied in both the API and the APP to ensure a consistent and secure experience.
-
-| Claim                | Description                                                         | Composite Claims |
-| -------------------- | ------------------------------------------------------------------- | ---------------- |
-| system-administrator | Manage all users within PIMS                                        | admin-agencies, admin-projects, admin-properties, admin-roles, agency-administrator, project-delete, property-delete |
-| agency-administrator | Manage only users within user's agency within PIMS                  | admin-users, project-add, project-edit, project-vew, property-add, property-edit, property-view, sensitive-view |
-| admin-users          | Manage user accounts within PIMS                                    |
-| admin-roles          | Manager roles within PIMS                                           |
-| admin-properties     | Access to view/edit/delete properties in other agencies             |
-| admin-projects       | Access to view/edit/delete projects in other agencies               |
-| property-view        | View property in user's agency or sub-agencies                      |
-| property-add         | Add properties to inventory in user's agency or sub-agencies        |
-| property-edit        | Edit properties in user's agency or sub-agencies                    |
-| property-delete      | Delete properties from inventory in user's agency or sub-agencies (please note this claim is currently disabled) |
-| sensitive-view       | View sensitive properties within user's agency or sub-agencies      |
-| dispose-request      | Provides the ability to request disposal of properties              |
-| dispose-approve      | Provides the aiblity to approve requests for disposal of properties |
-| project-view         | View projects in user's agency or sub-agencies                      |
-| project-add          | Add projects in user's agency or sub-agencies                       |
-| project-edit         | Edit projects in user's agency or sub-agencies                      |
-| project-delete       | Delete projects in user's agency or sub-agencies.  A project can only be deleted while it is in draft status. |
-| reports-view         | Ability to see reports menu and access to generic reports           |
-| reports-spl          | Ability to see and use the Surplus Property List report             |
+| Role | Description |
+| - | - |
+| Administrator | Manage all users within PIMS. Can modify agencies, administrative areas, and users. Administrators have permissions to progress projects beyond the initial submission, and they may edit these projects. They can view and edit both projects and properties belonging to any agency. |
+| General User | General Users can view properties and project within their own agency. They can also view properties and projects in the ERP state (see Glossary). General Users can submit projects and properties, but they can only edit properties belonging to their agency. |
+| Auditor | The Auditor role is designed for users who only need viewing permissions. They can view all properties. They can view projects within their agency and those within the ERP state. Auditors have no permissions to add or edit records within PIMS. |
 
 #### Technology
 
