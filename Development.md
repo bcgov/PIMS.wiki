@@ -121,6 +121,14 @@ WHERE username = '<username goes here>';
 
 That's it! You're ready to begin development and contribute to PIMS.
 
+# Docker Containers
+In addition to the database, the frontend and API containers can also be run locally with the command:
+
+`docker-compose up --build -d pims-api-v2 pims-app-v2`
+
+These are not development containers, so changes made to files will not be reflected in these containers until they are rebuilt. We recommend that developers build these containers to test their changes but use the `npm run dev` commands for initial work.
+
+
 # Submitting Changes
 Make all changes in a separate branch on your local. Developers are restricted from committing or merging into the `main` branch without a Pull Request (PR). 
 
