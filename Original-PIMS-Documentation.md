@@ -4,6 +4,8 @@ To view the code at the time before its removal, visit the commit `3afc60ae18241
 
 e.g. `git checkout 3afc60ae182414a40201fcd8632a9ed83e3df368`
 
+You can also view this repo at tag [v3.0.0](https://github.com/bcgov/PIMS/tree/v03.00.00).
+
 For the purposes of clarity, this version of PIMS will be referred to as **Old PIMS**.
 
 The modern version will be referred to as **New PIMS**.
