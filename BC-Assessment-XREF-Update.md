@@ -35,6 +35,7 @@ Unfortunately, the data from the BC Data Catalogue is not cleaned. It contains e
 
 To clean the CSV file, run this command:
 ```bash
+## Command to run:
 awk -F, -v OFS=',' '{print $2,$3,$4}' PM_JRL_PID.csv | awk '!a[$0]++' | awk '!/^,,$/' > upload_unique.csv 
 
 ## Here we explain what each part does:
@@ -51,7 +52,7 @@ awk '!/^,,$/'
 ## Connecting to the Database
 The Crunchy Data instance that manages the PIMS database is housed in OpenShift. To access this database, log in to the [OpenShift Portal](https://console.apps.silver.devops.gov.bc.ca/).
 
-If you do not have the [OpenShift CLI](https://docs.openshift.com/container-platform/4.11/cli_reference/openshift_cli/getting-started-cli.html) installed, do so now.
+If you do not have the [OpenShift CLI](https://docs.openshift.com/container-platform/4.17/cli_reference/openshift_cli/getting-started-cli.html) installed, do so now.
 
 From OpenShift, grab the command for the CLI login by clicking on your profile and the `Copy Login Command` option.
 
