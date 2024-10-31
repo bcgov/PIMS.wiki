@@ -39,13 +39,13 @@ To clean the CSV file, run this command:
 awk -F, -v OFS=',' '{print $2,$3,$4}' PM_JRL_PID.csv | awk '!a[$0]++' | awk '!/^,,$/' > upload_unique.csv 
 
 ## Here we explain what each part does:
-# Print only the three columns we're interested in to a new file
+# Print only the three columns we're interested from this file
 awk -F, -v OFS=',' '{print $2,$3,$4}' PM_JRL_PID.csv
 # Remove duplicates
 awk '!a[$0]++'
 # Remove lines with only ,,
 awk '!/^,,$/'
-# Write to this file
+# Write to this new file
 > upload_unique.csv
 ```
 
