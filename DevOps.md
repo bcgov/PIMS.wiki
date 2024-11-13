@@ -139,7 +139,8 @@ In our CI/CD pipeline, image tagging is a crucial aspect that facilitates versio
 
 2. The GitHub Action workflow (`EXPRESS API-Image Deploy on PR merge` and `REACT APP-Image Deploy on PR merge`) is automatically triggered, deploying the API and APP images to the DEV environment using the PR number as the tag.
 
-DATABASE
+##DATABASE##
+
 PIMS leverages the Crunchy Postgres Operator to manage PostgreSQL deployments on our Kubernetes cluster. The operator simplifies PostgreSQL database management by providing powerful automation features, including high availability, backup, recovery, monitoring, and scaling.
 
 The Crunchy Postgres Operator automates the provisioning, management, and scaling of PostgreSQL clusters on Kubernetes. It provides a declarative approach for deploying PostgreSQL clusters, enabling continuous management of instances and ensuring high availability through features like failover and replication.
