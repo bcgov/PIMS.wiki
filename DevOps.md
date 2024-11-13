@@ -154,11 +154,6 @@ Every Sprint, a new releasable increment is developed, adhering to our versionin
 
 Once a releasable increment is deemed ready, the changes can be promoted to the TEST environment for thorough testing and quality assurance. To initiate this promotion to TEST, developers can trigger the GitHub Action pipeline, specifying the desired version tag they want to promote. During the pipeline execution, a prompt will request a tag name. For instance, if developers wish to proceed with the changes deployed in the DEV environment, they can use the tags from the Image Tags Wiki page table to guide the promotion further. Below is an example of the input UI from the GitHub Action that represents the input field for the API test deployment workflow:
 
-![image](https://github.com/bcgov/PIMS/assets/29705674/79912de0-5dfe-4596-bbbd-4448b92c8713)
-
-
-![image](https://github.com/bcgov/PIMS/assets/29705674/4e0a30b3-5eb1-447f-a93f-f727f262e40c)
-
 
 Similarly, for the production release, the same steps would be followed by providing the tags currently working in the TEST environment.
 
