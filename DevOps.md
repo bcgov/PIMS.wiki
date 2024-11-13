@@ -18,8 +18,8 @@ The general high-level workflow is as follows;
 1. **GitHub Action** - Build and Push Image to Imagesteam(Pull Request Number used as the Tag for the Image Build)
 1. Merge PR into `main` branch
 1.  **GitHub Action** - Run Deployement to DEV environment (deployes the image tag (PR number))
-    - **GitHub Action** - Run **OpenShift** - Deployment Configuration ( API or APP based on the changes )
-    - **GitHub Action** - Run **OpenShift** - Deployment Configuration DB Migration (if needed)
+    - **GitHub Action** - Run **Update Configuration in GitOps Repository** - Deployment Configuration ( API or APP based on the changes ) this will update the gitops repository.
+1. **ArgoCD** - Listens to the changes in HELM chart and apply sync on the openshift resources. 
     - **OpenShift** - Orchestrate Pods
     - **OpenShift** - Orchestrate Containers
     - **OpenShift** - Orchestrate Storage
@@ -28,7 +28,7 @@ The general high-level workflow is as follows;
 
 ## Environments
 
-There are four projects within OpenShift that are named, [TOOLS](https://console.apps.silver.devops.gov.bc.ca/topology/ns/354028-tools), [DEV](https://console.pathfinder.gov.bc.ca:8443/console/project/jcxjin-dev/overview), [TEST](https://console.apps.silver.devops.gov.bc.ca/topology/ns/354028-test), [PROD](https://console.apps.silver.devops.gov.bc.ca/topology/ns/354028-prod).
+There are four projects within OpenShift that are named, [TOOLS](https://console.apps.silver.devops.gov.bc.ca/topology/ns/354028-tools), [DEV](console.apps.silver.devops.gov.bc.ca/topology/ns/354028-dev), [TEST](https://console.apps.silver.devops.gov.bc.ca/topology/ns/354028-test), [PROD](https://console.apps.silver.devops.gov.bc.ca/topology/ns/354028-prod).
 Three of which represent the environments where PIMS instances will reside.
 The fourth is TOOLS which hosts tooling such as Jenkins, SonarQube and others.
 
@@ -56,12 +56,12 @@ It's essential to note that deployments to DEV, TEST, and PROD environments are 
 
 Deploying changes to the DEV environment involves a straightforward automated process. The workflows are named as follows:
 
-- **API Image Build:** `DEV API: Image Build on PR`
-- **APP Image Build:** `DEV APP: Image Build on PR`
-- **API Deployment:** `DEV API: Image Deploy`
-- **APP Deployment:** `DEV APP: Image Deploy`
+- **API Image Build:** `EXPRESS API: Image Build on PR`
+- **APP Image Build:** `REACT APP: Image Build on PR`
+- **API Deployment:** `EXPRESS API: Image Deploy`
+- **APP Deployment:** `REACT APP: Image Deploy`
 
-Developers initiate the deployment by creating a pull request (PR) to merge their changes into the main branch. This action then triggers the GitHub workflow, specifically either the `DEV API-:Image Build on PR` or `DEV APP-:Image Build on PR` GitHub Action workflow, or both, depending on the nature of the file changes.
+Developers initiate the deployment by creating a pull request (PR) to merge their changes into the main branch. This action then triggers the GitHub workflow, specifically either the `EXPRESS API: Image Build on PR` or `REACT APP: Image Build on PR` GitHub Action workflow, or both, depending on the nature of the file changes.
 
 Once the PR is approved and ready to merge, the developer will merge the PR. The merging process automatically triggers the GitHub Action, further promoting the image tag in the DEV environment. This streamlined process ensures that the changes are promptly deployed to the DEV environment for initial quality assurance (QA) testing.
 
@@ -69,48 +69,19 @@ Once the PR is approved and ready to merge, the developer will merge the PR. The
 To ensure that the build image tag consistently reflects the latest code from the main branch along with any new work, it is mandatory to perform an "Update branch" before merging. The "Update branch" process involves merging the main branch into the temporary branch intended for merging (`dev`), ensuring that images are updated with the most recent code changes. This practice guarantees that the build image accurately represents the current state of the codebase before any merging occurs.
 
 
-### TEST Environment Deployment
+### TEST and PROD Environment Deployment
 
 For changes to be promoted to the TEST environment, a manual trigger of the GitHub Action is essential. The workflows are named as follows:
 
-- **API Deployment:** `TEST API: Image Deploy`
-- **APP Deployment:** `TEST APP: Image Deploy`
+- **API Deployment:** `EXPRESS API: TEST Deploy`
+- **APP Deployment:** `REACT APP: TEST Deploy`
 
-#### API Deployment Workflow
+#### Deployment Workflow
 
-The GitHub Action workflow for API deployment requires two inputs:
+The GitHub Action workflow for API and APP deployment requires one inputs:
 
-1. **API Image Tag:** This tag specifies the version of the API image to be deployed.
-2. **Migration Image Tag:** Optional input; only required if there is a need to promote a migration image.
-
-By providing these inputs, the GitHub Action orchestrates the deployment of the specified image tags to the TEST environment. The inclusion of a migration image tag is necessary only when migration image promotion is required.
-
-#### APP Deployment Workflow
-
-For APP changes, the GitHub Action workflow requires the following input:
-
-- **APP Image Tag:** This tag is mandatory to initiate the workflow.
-
-By specifying the APP image tag, the GitHub Action facilitates the deployment of the corresponding image to the TEST environment. This manual trigger and input-based approach ensure controlled and deliberate promotion of changes in the testing environment.
-
-
-### PROD Environment Deployment
-
-Similar to TEST, for PROD as well, a manual trigger of the GitHub Action is essential. The workflows are named as follows:
-
-- **API Deployment:** `PROD API: Image Deploy`
-- **APP Deployment:** `PROD APP: Image Deploy`
-
-The GitHub Action workflow for API deployment in the PROD environment follows a similar pattern. It entails providing two inputs:
-
-1. **API Image Tag:** This tag designates the version of the API image intended for deployment.
-2. **Migration Image Tag:** An optional input, only necessary if there is a requirement to promote a migration image.
-
-
-Similarly, the workflow for APP changes in the PROD environment adheres to a straightforward input-based process:
-
-- **APP Image Tag:** This mandatory tag initiates the workflow, guiding the GitHub Action to facilitate the deployment of the corresponding image to the PROD environment.
-
+1. **EXPRESS API: TEST Deploy:** This tag specifies the version of the API image to be deployed.
+2. **REACT APP: TEST Deploy:** This tag is mandatory to initiate the workflow.
 
 
 
@@ -123,14 +94,14 @@ These pipelines, designed for the DEV, TEST, and PROD environments, encompass im
 
 | Name                                | Destination                   | Trigger      | Description                                                                                                                                                   |
 | ----------------------------------- | :-----------------------------: | :----------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DEV API: Image Build on PR**      | Openshift Imagestream          | Auto         | Builds the API Image upon PR creation, incorporating the PR number as the tag.                                                                               |
-| **DEV APP: Image Build on PR**      | Openshift Imagestream          | Auto         | Constructs the APP Image during PR creation, utilizing the PR number as the tag.                                                                             |
-| **DEV API-Image Deploy on PR merge** | DEV                            | Auto/Manual  | Automatically deploys the API Image upon PR merge, utilizing the PR number as the tag. Additionally, can be manually triggered for rollback purposes.     |
-| **DEV APP-Image Deploy on PR merge** | DEV                            | Auto/Manual  | Automatically deploys the APP Image upon PR merge, using the PR number as the tag. Also, can be manually triggered for rollback purposes.                      |
-| **TEST API-Image Deploy**            | TEST                           | Manual       | Manually initiates the pipeline to deploy the API Image, providing the API image tag and Migration Image tag (if needed).                                   |
-| **TEST APP-Image Deploy**            | TEST                           | Manual       | Manually initiates the pipeline to deploy the APP Image, specifying the API image tag.                                                                      |
-| **PROD API-Image Deploy**            | PROD                           | Manual       | Manually initiates the pipeline to deploy the API Image, providing the API image tag and Migration Image tag (if needed).                                   |
-| **PROD APP-Image Deploy**            | PROD                           | Manual       | Manually initiates the pipeline to deploy the APP Image, specifying the API image tag.                                                                      |
+| **EXPRESS API: Image Build on PR**      | Openshift Imagestream          | Auto         | Builds the API Image upon PR creation, incorporating the PR number as the tag.                                                                               |
+| **REACT APP: Image Build on PR**      | Openshift Imagestream          | Auto         | Constructs the APP Image during PR creation, utilizing the PR number as the tag.                                                                             |
+| **EXPRESS API-Image Deploy on PR merge** | DEV                            | Auto/Manual  | Automatically deploys the API Image upon PR merge, utilizing the PR number as the tag. Additionally, can be manually triggered for rollback purposes.     |
+| **REACT APP-Image Deploy on PR merge** | DEV                            | Auto/Manual  | Automatically deploys the APP Image upon PR merge, using the PR number as the tag. Also, can be manually triggered for rollback purposes.                      |
+| **EXPRESS API-Image Deploy**            | TEST                           | Manual       | Manually initiates the pipeline to deploy the API Image, providing the API image tag and Migration Image tag (if needed).                                   |
+| **REACT APP-Image Deploy**            | TEST                           | Manual       | Manually initiates the pipeline to deploy the APP Image, specifying the API image tag.                                                                      |
+| **EXPRESS API-Image Deploy**            | PROD                           | Manual       | Manually initiates the pipeline to deploy the API Image, providing the API image tag and Migration Image tag (if needed).                                   |
+| **REACT APP-Image Deploy**            | PROD                           | Manual       | Manually initiates the pipeline to deploy the APP Image, specifying the API image tag.                                                                    |
                       
 
 ### Image Tagging Strategy
@@ -139,7 +110,6 @@ In our CI/CD pipeline, image tagging is a crucial aspect that facilitates versio
 
 1. **Tagging Trigger:** Images are built and tagged automatically when a new PR is created, triggered by changes in files. The tagging process differentiates between API and App changes, ensuring precision in versioning.
    
-2. **Database Migration:** The tagging strategy includes tying the Database migration image to API changes. This image is built and tagged only if there is a modification in the Migration folder, streamlining the tagging process for database-related alterations.
 
 **Benefits:**
 - **Traceability:** Each image is distinctly tied to a PR number, providing a traceable and identifiable link to the corresponding development work.
@@ -160,23 +130,21 @@ In our CI/CD pipeline, image tagging is a crucial aspect that facilitates versio
 
 1. Developers initiate the deployment process by creating a pull request (PR) to merge their changes into the main branch.
 
-2. The CI/CD pipeline triggers specific workflows, such as `DEV API: Image Build on PR` and `DEV APP: Image Build on PR`, automatically building and tagging API and APP images using the PR number.
+2. The CI/CD pipeline triggers specific workflows, such as `EXPRESS API: Image Build on PR` and `REACT APP: Image Build on PR`, automatically building and tagging API and APP images using the PR number.
 
-### Database Migration Integration:
-
-1. The migration image is built and tagged only if there is a modification in the Migration folder during the PR.
 
 ### Automated Deployment on PR Merge:
 
 1. Upon approval and readiness, developers merge the PR into the main branch.
 
-2. The GitHub Action workflow (`DEV API-Image Deploy on PR merge` and `DEV APP-Image Deploy on PR merge`) is automatically triggered, deploying the API and APP images to the DEV environment using the PR number as the tag.
+2. The GitHub Action workflow (`EXPRESS API-Image Deploy on PR merge` and `REACT APP-Image Deploy on PR merge`) is automatically triggered, deploying the API and APP images to the DEV environment using the PR number as the tag.
 
+DATABASE
+PIMS leverages the Crunchy Postgres Operator to manage PostgreSQL deployments on our Kubernetes cluster. The operator simplifies PostgreSQL database management by providing powerful automation features, including high availability, backup, recovery, monitoring, and scaling.
 
-Below is attached a diagram explaining how API changes would deploy using PR as tags.
+The Crunchy Postgres Operator automates the provisioning, management, and scaling of PostgreSQL clusters on Kubernetes. It provides a declarative approach for deploying PostgreSQL clusters, enabling continuous management of instances and ensuring high availability through features like failover and replication.
 
-![image](https://github.com/bcgov/PIMS/assets/29705674/20cf144d-f9d7-4678-bcb2-ae578662de74)
-
+We use Pgbackrest for backup and restore management. it allows us to perform disaster recovery with in few simple steps. complete document is availabe [here ](https://citz-imb.atlassian.net/wiki/spaces/CIDC/pages/253788184/PIMS+Crunchy+Database+restore)
 
 
 
