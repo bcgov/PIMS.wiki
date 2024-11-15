@@ -1,5 +1,7 @@
 # Database Disaster Recovery
 
+# OUT OF DATE. DO NOT REFER TO THIS PAGE.
+
 Database backups are configured to be created daily.
 The database backup pod also provides a way through scripts to perform adhoc backup, verification and restore functions.
 
