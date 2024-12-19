@@ -5,6 +5,6 @@
 | APP | [2577](https://github.com/bcgov/PIMS/pull/2577)<br>📅 `Jul 26, 2024` | [2577](https://github.com/bcgov/PIMS/pull/2577)<br>📅 `Jul 26, 2024` | [2577](https://github.com/bcgov/PIMS/pull/2577)<br>📅 `Jul 26, 2024` | [2577](https://github.com/bcgov/PIMS/pull/2577)<br>📅 `Jul 26, 2024` |
 | MIGRATION | [1965](https://github.com/bcgov/PIMS/pull/1965)<br>📅 `Dec 07, 2023` | [1965](https://github.com/bcgov/PIMS/pull/1965)<br>📅 `Dec 07, 2023` | [1965](https://github.com/bcgov/PIMS/pull/1965)<br>📅 `Dec 12, 2023` | [1965](https://github.com/bcgov/PIMS/pull/1965)<br>📅 `Dec 13, 2023` |
 | APP V2 | [2879](https://github.com/bcgov/PIMS/pull/2879)<br>📅 `Dec 11, 2024` | [2879](https://github.com/bcgov/PIMS/pull/2879)<br>📅 `Dec 12, 2024` | [2875](https://github.com/bcgov/PIMS/pull/2875)<br>📅 `Dec 05, 2024` | [2875](https://github.com/bcgov/PIMS/pull/2875)<br>📅 `Dec 05, 2024` |
-| API V2 | [2883](https://github.com/bcgov/PIMS/pull/2883)<br>📅 `Dec 18, 2024` | [2878](https://github.com/bcgov/PIMS/pull/2878)<br>📅 `Dec 11, 2024` | [2874](https://github.com/bcgov/PIMS/pull/2874)<br>📅 `Dec 05, 2024` | [2874](https://github.com/bcgov/PIMS/pull/2874)<br>📅 `Dec 05, 2024` |
+| API V2 | [2886](https://github.com/bcgov/PIMS/pull/2886)<br>📅 `Dec 19, 2024` | [2878](https://github.com/bcgov/PIMS/pull/2878)<br>📅 `Dec 11, 2024` | [2874](https://github.com/bcgov/PIMS/pull/2874)<br>📅 `Dec 05, 2024` | [2874](https://github.com/bcgov/PIMS/pull/2874)<br>📅 `Dec 05, 2024` |
 
 <!-- END_UPDATE_TABLE -->
