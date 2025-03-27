@@ -113,4 +113,8 @@ At this point, you should be able to query the database from DBeaver. If so, you
 SELECT COUNT(*) FROM public.jur_roll_pid_xref;
 -- The count should be the same as the count of the CSV minus one line for the headers.
 ```
-
+## Upload Records
+| Date of Upload | Date of Data | Notes |
+| --- | --- | --- |
+| 2024-10-29 | 2024-10-29 | Initial Upload |
+| 2025-03-27 | 2024-10-29 | Had to use old data. New data now locked behind permissions. |
