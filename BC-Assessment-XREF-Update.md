@@ -25,6 +25,8 @@ New sets of data are downloaded from the [Jurisdiction, Roll Number, PID Cross R
 
 You must be logged in with your IDIR to view this table.
 
+**NOTE**: As of 2025-03-27, this resource seems to have unique access permissions. You may have to request access from BC Data Catalogue.
+
 1. Select `Access/Download` from the right side.
 1. Set the download options to receive the CSV file, enter your email, and submit.
 ![image](https://github.com/user-attachments/assets/3e4b31d9-747e-4a5b-a946-cd99dd57209b)
