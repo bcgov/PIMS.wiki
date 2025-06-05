@@ -82,7 +82,7 @@ Then run this command from within the `postgres` container:
 
 eg. if your postgres_dump file is in the container under data/db you will run the following:
 
- `psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < ./data/db/postgres_dump`
+ `psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < ./backup/postgres_dump`
 
 This assumes your container's database is called `postgres` and has a `postgres` user.
 The database should now be populated with production-similar data.
