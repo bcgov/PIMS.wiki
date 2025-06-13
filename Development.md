@@ -27,6 +27,32 @@ Start the PostgreSQL container using `docker-compose up --build -d postgres`
 
 Check Docker Desktop or use the Docker CLI to ensure the container is running.
 
+#### Optional: Populate the Database with Backup
+An option to restore from an existing backup of PIMS data is available. In Microsoft Teams, there is a PIMS team. The Internal Team channel contains a `postgres_dump` file that can be used for this purpose, although the channel will require an access request.
+
+To do this, copy the `postgres_dump` file into your `/database/postgres` directory. You may have to create this folder, but it will act as a linked volume for the database.
+
+If there's already contents in the public schema, ensure the `public` schema has been cleared by running:
+```sql
+DROP SCHEMA public CASCADE;
+CREATE SCHEMA public;
+```
+
+You may have to rebuild the database continer at this step so that the volume mounts correctly. See step 3 above on how to run the database container.
+
+Then run this command from within the `postgres` container:
+
+`psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < <path_to_file>postgres_dump`
+
+eg. if your postgres_dump file is in the container under data/db you will run the following:
+
+ `psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < ./backup/postgres_dump`
+
+This assumes your container's database is called `postgres` and has a `postgres` user.
+The database should now be populated with production-similar data.
+
+This option is more effort, but it will provide a much more complete set of data to experiment with in PIMS.
+
 ### 4. Start the Express API
 
 Navigate to `/express-api` in your terminal.
@@ -37,11 +63,7 @@ Run `npm run dev` to start the API service.
 
 At this point, the database migrations run. The initial migrations also contain the seed data that will allow you to use PIMS.
 
-#### Populating the Database
-
-Option 1:
-
-The database will require a single Agency to be manually inserted. You can connect to your database with one of the following tools, although there are many more:
+If you did not populate the database with a backup, it will require a single Agency to be manually inserted. You can connect to your database with one of the following tools, although there are many more:
 - SQL Tools (VS Code Extension)
 - PostgreSQL (VS Code Extension)
 - Azure Data Studio
@@ -61,33 +83,6 @@ VALUES (
     FALSE
 );
 ```
-
-Option 2:
-
-A secondary option to this method of database seeding is to clear the database schema and restore from an existing backup of one of the live environments. In Microsoft Teams, there is a PIMS team. The Internal Team channel contains a `postgres_dump` file that can be used for this purpose, although the channel will require an access request.
-
-To do this, copy the `postgres_dump` file into your `/database/postgres/data/db` directory.
-
-Ensure the `public` schema has been cleared by running:
-```sql
-DROP SCHEMA public CASCADE;
-CREATE SCHEMA public;
-```
-
-You will likely have to rebuild the database continer at this step so that the volume mounts correctly. See step 3 above on how to run the database container.
-
-Then run this command from within the `postgres` container:
-
-`psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < <path_to_file>postgres_dump`
-
-eg. if your postgres_dump file is in the container under data/db you will run the following:
-
- `psql -U postgres --single-transaction --set ON_ERROR_STOP=1 postgres < ./backup/postgres_dump`
-
-This assumes your container's database is called `postgres` and has a `postgres` user.
-The database should now be populated with production-similar data.
-
-This second option is more effort, but it will provide a much more complete set of data to experiment with in PIMS.
 
 ### 5. Start the React App
 Navigate to `/react-app` in a new terminal.
@@ -127,6 +122,9 @@ In addition to the database, the frontend and API containers can also be run loc
 `docker-compose up --build -d pims-api-v2 pims-app-v2`
 
 These are not development containers, so changes made to files will not be reflected in these containers until they are rebuilt. We recommend that developers build these containers to test their changes but use the `npm run dev` commands for initial work.
+
+If hot-reloading development containers are required, bring them up using the command `docker-compose up --build -d pims-api-dev pims-app-dev`. These containers should immediately reflect changes to the source files, but when changing the node_modules folder for either service, you will have to rebuild these containers.
+
 
 
 # Submitting Changes
