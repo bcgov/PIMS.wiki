@@ -25,8 +25,11 @@ Log in to the OpenShift CLI. You can find this command with your temporary token
 
 Once logged in and in the correct namespace, run the following command to download a copy of the current route configuration.
 
+`oc get route pims-app -o yaml > pims-app.yaml`
 
-Please consider making a copy with `cp pims-app.yaml pims-app.yaml.bak`. This way, we have the previous configuration if something goes wrong with the following steps.
+Please consider making a copy of this configuration. This way, we have the previous configuration if something goes wrong with the following steps.
+
+`cp pims-app.yaml pims-app.yaml.bak`
 
 ### 3. Updating the Configuration File
 In the `pims-app.yaml` file you downloaded, you should see three fields under the `tls` heading.
@@ -50,21 +53,28 @@ certificate: |-
 ```
 
 ### 4. Apply New Configuration
-Once the new certs have been copied and pasted into the yaml file, save it, then do a dry run using the following command:
+Once the new certificate has been copied and pasted into the `.yaml` file, save it, then do a dry run using the following command:
 
 `oc apply -f pims-app.yaml --dry-run=client`
 
-If the dry run was successfully, you should see the following with no errors:
+If the dry run was successful, you should see the following with no errors:
 
 `route.route.openshift.io/pims-app configured (dry run)`
 
-As long as there are no errors, you should be able to “apply” the new yaml which will update the route in openshift:
+As long as there are no errors, apply the new `.yaml` which will update the route in OpenShift:
 
 `oc apply -f pims-app.yaml`
 
-If the apply was successful you will see an output similar to below:
+If the process was successful, you will see an output similar to below:
 
 `route.route.openshift.io/pims-app configured`
+
+### 5. Validate Success
+Please check the live site after making this update. 
+
+If there was an issue with the certificate, you may receive a warning when visiting `pims.gov.bc.ca`, or you may be blocked entirely.
+
+You should be able to inspect the certificate the same way as mentioned in the Description section, and it should contain the new expiry dates.
 
 
 
