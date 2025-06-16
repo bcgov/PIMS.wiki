@@ -76,5 +76,5 @@ If there was an issue with the certificate, you may receive a warning when visit
 
 You should be able to inspect the certificate the same way as mentioned in the Description section, and it should contain the new expiry dates.
 
-
+The previous certificate should still be valid assuming this process is completed in advance. Use the backup you created in step #2 to restore functionality until the issue can be resolved.
 
