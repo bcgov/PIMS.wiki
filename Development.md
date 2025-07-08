@@ -53,6 +53,12 @@ The database should now be populated with production-similar data.
 
 This option is more effort, but it will provide a much more complete set of data to experiment with in PIMS.
 
+We also recommend setting all previous notifications to Completed status. Otherwise, none of the seeded notifications will be found and it can make other testing more difficult.
+
+```sql
+UPDATE notification_queue SET status = 4 WHERE send_on < DATE('2025-01-01');
+```
+
 ### 4. Start the Express API
 
 Navigate to `/express-api` in your terminal.
