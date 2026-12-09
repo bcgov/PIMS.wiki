@@ -2,6 +2,6 @@
 | Target | Latest Build Image Tag | Deployed Image Tag in DEV | Deployed Image Tag in TEST | Deployed Image Tag in PROD |
 |:------------:|:------------:|:------------:|:------------:|:------------:|
 | APP V2 | [3065](https://github.com/bcgov/PIMS/pull/3065)<br>📅 `Dec 07, 2026` | [3029](https://github.com/bcgov/PIMS/pull/3029)<br>📅 `Nov 07, 2025` | [3029](https://github.com/bcgov/PIMS/pull/3029)<br>📅 `Nov 12, 2025` | [3013](https://github.com/bcgov/PIMS/pull/3013)<br>📅 `Jul 14, 2025` |
-| API V2 | [3065](https://github.com/bcgov/PIMS/pull/3065)<br>📅 `Dec 07, 2026` | [3061](https://github.com/bcgov/PIMS/pull/3061)<br>📅 `Aug 10, 2026` | [3028](https://github.com/bcgov/PIMS/pull/3028)<br>📅 `Nov 12, 2025` | [3018](https://github.com/bcgov/PIMS/pull/3018)<br>📅 `Jul 14, 2025` |
+| API V2 | [3065](https://github.com/bcgov/PIMS/pull/3065)<br>📅 `Dec 09, 2026` | [3061](https://github.com/bcgov/PIMS/pull/3061)<br>📅 `Aug 10, 2026` | [3028](https://github.com/bcgov/PIMS/pull/3028)<br>📅 `Nov 12, 2025` | [3018](https://github.com/bcgov/PIMS/pull/3018)<br>📅 `Jul 14, 2025` |
 
 <!-- END_UPDATE_TABLE -->
